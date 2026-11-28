@@ -26,48 +26,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         initComponents();
         limparCampos(null);
     }
-
-    private void inserirPeça(java.awt.event.ActionEvent evt) {
-        Peça peça = obterPeçaInformada();
-        String mensagem_erro = null;
-
-        if (peça != null)
-            mensagem_erro = controlador.inserirPeça(peça);
-        else
-            mensagem_erro = "Algum atributo da peça não foi informado";
-
-        if (mensagem_erro == null) {
-            Peça visão = peça.getVisão();
-            peças_cadastradasComboBox.addItem(visão);
-            peças_cadastradasComboBox.setSelectedItem(visão);
-        } else {
-            informarErro(mensagem_erro);
-        }
-    }
-    
-    private void consultarPeça(java.awt.event.ActionEvent evt) {
-        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
-        Peça peça = null;
-        String mensagem_erro = null;
-
-        if (visão != null) {
-            peça = Peça.buscarPeça(visão.getCódigo());
-            if (peça == null) mensagem_erro = "Peça não cadastrada";
-        } else {
-            mensagem_erro = "Nenhuma peça selecionada";
-        }
-
-        if (mensagem_erro == null) {
-            códigoTextField.setText(peça.getCódigo() + "");
-            nomeTextField.setText(peça.getNome());
-            marcaComboBox.setSelectedItem(peça.getMarca());
-            preçoTextField.setText(peça.getPreço() + "");
-            encomendaCheckBox.setSelected(peça.isSobEncomenda());
-        } else {
-            informarErro(mensagem_erro);
-        }
-    }
-    
+       
     private Peça obterPeçaInformada() {
         String códigoTexto = códigoTextField.getText().trim();
         String nome = nomeTextField.getText().trim();
@@ -97,14 +56,6 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         JOptionPane.showMessageDialog (this, mensagem, "Erro", JOptionPane.ERROR_MESSAGE);
     }
     
-    private void limparCampos(java.awt.event.ActionEvent evt) {
-        códigoTextField.setText("");
-        nomeTextField.setText("");
-        marcaComboBox.setSelectedIndex(-1);
-        preçoTextField.setText("");
-        encomendaCheckBox.setSelected(false);
-    }
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -113,6 +64,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         peçasLabel = new javax.swing.JLabel();
         peças_cadastradasComboBox = new javax.swing.JComboBox();
@@ -127,116 +79,274 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         encomendaLabel = new javax.swing.JLabel();
         encomendaCheckBox = new javax.swing.JCheckBox();
         comandosPanel = new javax.swing.JPanel();
-        inserirButton = new javax.swing.JButton();
-        consultarButton = new javax.swing.JButton();
-        alterarButton = new javax.swing.JButton();
-        removerButton = new javax.swing.JButton();
-        limparButton = new javax.swing.JButton();
+        inserirPeça = new javax.swing.JButton();
+        consultarPeça = new javax.swing.JButton();
+        alterarPeça = new javax.swing.JButton();
+        removerPeça = new javax.swing.JButton();
+        limparCampos = new javax.swing.JButton();
+        especialização_peçasTabbedPane = new javax.swing.JTabbedPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastrar Peças");
-        setPreferredSize(new java.awt.Dimension(645, 440));
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         peçasLabel.setText("Peças Cadastradas");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(72, 126, 0, 0);
+        getContentPane().add(peçasLabel, gridBagConstraints);
 
+        peças_cadastradasComboBox.setMaximumRowCount(20);
         peças_cadastradasComboBox.setModel(new DefaultComboBoxModel (peças_cadastradas));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 189;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(67, 33, 0, 0);
+        getContentPane().add(peças_cadastradasComboBox, gridBagConstraints);
 
         códigoLabel.setText("Código");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 184, 0, 0);
+        getContentPane().add(códigoLabel, gridBagConstraints);
 
-        códigoTextField.setColumns(50);
+        códigoTextField.setColumns(15);
+        códigoTextField.setPreferredSize(new java.awt.Dimension(183, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(7, 33, 0, 19);
+        getContentPane().add(códigoTextField, gridBagConstraints);
 
         nomeLabel.setText("Nome");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 190, 0, 0);
+        getContentPane().add(nomeLabel, gridBagConstraints);
 
         nomeTextField.setColumns(50);
+        nomeTextField.setPreferredSize(new java.awt.Dimension(568, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 19);
+        getContentPane().add(nomeTextField, gridBagConstraints);
 
         preçoLabel.setText("Preço");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 193, 0, 0);
+        getContentPane().add(preçoLabel, gridBagConstraints);
 
-        preçoTextField.setColumns(50);
+        preçoTextField.setColumns(7);
+        preçoTextField.setPreferredSize(new java.awt.Dimension(95, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 19);
+        getContentPane().add(preçoTextField, gridBagConstraints);
 
         marcaLabel.setText("Marca");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 190, 0, 0);
+        getContentPane().add(marcaLabel, gridBagConstraints);
 
         marcaComboBox.setMaximumRowCount(8);
         marcaComboBox.setModel(new DefaultComboBoxModel(Peça.Marca.values()));
-        marcaComboBox.setSelectedIndex(-1);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 0);
+        getContentPane().add(marcaComboBox, gridBagConstraints);
 
         encomendaLabel.setText("Sob encomenda");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 137, 0, 0);
+        getContentPane().add(encomendaLabel, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 0);
+        getContentPane().add(encomendaCheckBox, gridBagConstraints);
 
-        inserirButton.setText("Inserir");
-        comandosPanel.add(inserirButton);
+        inserirPeça.setText("Inserir");
+        inserirPeça.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                inserirPeça(evt);
+            }
+        });
+        comandosPanel.add(inserirPeça);
 
-        consultarButton.setText("Consultar");
-        comandosPanel.add(consultarButton);
+        consultarPeça.setText("Consultar");
+        consultarPeça.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                consultarPeça(evt);
+            }
+        });
+        comandosPanel.add(consultarPeça);
 
-        alterarButton.setText("Alterar");
-        comandosPanel.add(alterarButton);
+        alterarPeça.setText("Alterar");
+        alterarPeça.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                alterarPeça(evt);
+            }
+        });
+        comandosPanel.add(alterarPeça);
 
-        removerButton.setText("Remover");
-        comandosPanel.add(removerButton);
+        removerPeça.setText("Remover");
+        removerPeça.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removerPeça(evt);
+            }
+        });
+        comandosPanel.add(removerPeça);
 
-        limparButton.setText("Limpar");
-        comandosPanel.add(limparButton);
+        limparCampos.setText("Limpar");
+        limparCampos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                limparCampos(evt);
+            }
+        });
+        comandosPanel.add(limparCampos);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(126, 126, 126)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(encomendaLabel)
-                    .addComponent(marcaLabel)
-                    .addComponent(preçoLabel)
-                    .addComponent(nomeLabel)
-                    .addComponent(códigoLabel)
-                    .addComponent(peçasLabel))
-                .addGap(33, 33, 33)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(peças_cadastradasComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(códigoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(nomeTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(preçoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(marcaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(encomendaCheckBox))
-                .addContainerGap(19, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(comandosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(188, 188, 188))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(67, 67, 67)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(peçasLabel)
-                    .addComponent(peças_cadastradasComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(7, 7, 7)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(códigoLabel)
-                    .addComponent(códigoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(nomeLabel)
-                    .addComponent(nomeTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(preçoLabel)
-                    .addComponent(preçoTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(marcaLabel)
-                    .addComponent(marcaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(encomendaLabel)
-                    .addComponent(encomendaCheckBox))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 115, Short.MAX_VALUE)
-                .addComponent(comandosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(47, 47, 47))
-        );
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(115, 8, 47, 0);
+        getContentPane().add(comandosPanel, gridBagConstraints);
+        getContentPane().add(especialização_peçasTabbedPane, new java.awt.GridBagConstraints());
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void inserirPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inserirPeça
+        Peça peça = obterPeçaInformada();
+        String mensagem_erro = null;
+
+        if (peça != null)
+            mensagem_erro = controlador.inserirPeça(peça);
+        else
+            mensagem_erro = "Algum atributo da peça não foi informado";
+
+        if (mensagem_erro == null) {
+            Peça visão = peça.getVisão();
+            peças_cadastradasComboBox.addItem(visão);
+            peças_cadastradasComboBox.setSelectedItem(visão);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_inserirPeça
+
+    private void consultarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarPeça
+        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
+        Peça peça = null;
+        String mensagem_erro = null;
+
+        if (visão != null) {
+            peça = Peça.buscarPeça(visão.getCódigo());
+            if (peça == null) mensagem_erro = "Peça não cadastrada";
+        } else {
+            mensagem_erro = "Nenhuma peça selecionada";
+        }
+
+        if (mensagem_erro == null) {
+            códigoTextField.setText(peça.getCódigo() + "");
+            nomeTextField.setText(peça.getNome());
+            marcaComboBox.setSelectedItem(peça.getMarca());
+            preçoTextField.setText(peça.getPreço() + "");
+            encomendaCheckBox.setSelected(peça.isSobEncomenda());
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_consultarPeça
+
+    private void removerPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removerPeça
+        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
+        String mensagem_erro = null;
+
+        if (visão != null) {
+            mensagem_erro = controlador.removerPeça(visão.getCódigo());
+        } else {
+            mensagem_erro = "Nenhuma peça selecionada";
+        }
+
+        if (mensagem_erro == null) {
+            peças_cadastradasComboBox.removeItem(visão);
+            limparCampos(null);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_removerPeça
+
+    private void limparCampos(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limparCampos
+        códigoTextField.setText("");
+        nomeTextField.setText("");
+        marcaComboBox.setSelectedIndex(-1);
+        preçoTextField.setText("");
+        encomendaCheckBox.setSelected(false);
+    }//GEN-LAST:event_limparCampos
+
+    private void alterarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarPeça
+        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
+        Peça peça = obterPeçaInformada();
+        String mensagem_erro = null;
+
+        if (visão == null) {
+            mensagem_erro = "Nenhuma peça selecionada";
+        } else if (peça == null) {
+            mensagem_erro = "Algum atributo da peça não foi informado";
+        } else if (peça.getCódigo() != visão.getCódigo()) {
+            mensagem_erro = "O código da peça não pode ser alterado";
+        } else {
+            mensagem_erro = controlador.alterarPeça(peça);
+        }
+
+        if (mensagem_erro == null) {
+            peças_cadastradasComboBox.removeItem(visão);
+            Peça visão_atualizada = peça.getVisão();
+            peças_cadastradasComboBox.addItem(visão_atualizada);
+            peças_cadastradasComboBox.setSelectedItem(visão_atualizada);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_alterarPeça
 
     /**
      * @param args the command line arguments
@@ -249,15 +359,16 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton alterarButton;
+    private javax.swing.JButton alterarPeça;
     private javax.swing.JPanel comandosPanel;
-    private javax.swing.JButton consultarButton;
+    private javax.swing.JButton consultarPeça;
     private javax.swing.JLabel códigoLabel;
     private javax.swing.JTextField códigoTextField;
     private javax.swing.JCheckBox encomendaCheckBox;
     private javax.swing.JLabel encomendaLabel;
-    private javax.swing.JButton inserirButton;
-    private javax.swing.JButton limparButton;
+    private javax.swing.JTabbedPane especialização_peçasTabbedPane;
+    private javax.swing.JButton inserirPeça;
+    private javax.swing.JButton limparCampos;
     private javax.swing.JComboBox marcaComboBox;
     private javax.swing.JLabel marcaLabel;
     private javax.swing.JLabel nomeLabel;
@@ -266,6 +377,6 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
     private javax.swing.JComboBox peças_cadastradasComboBox;
     private javax.swing.JLabel preçoLabel;
     private javax.swing.JTextField preçoTextField;
-    private javax.swing.JButton removerButton;
+    private javax.swing.JButton removerPeça;
     // End of variables declaration//GEN-END:variables
 }

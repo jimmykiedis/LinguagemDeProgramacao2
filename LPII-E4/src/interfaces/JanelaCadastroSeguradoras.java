@@ -47,25 +47,6 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
         limparCampos(null);
     }
 
-    
-    private void inserirSeguradora(java.awt.event.ActionEvent evt) {
-        Seguradora seguradora = obterSeguradoraInformada();
-        String mensagem_erro = null;
-
-        if (seguradora != null)
-            mensagem_erro = controlador.inserirSeguradora(seguradora);
-        else
-            mensagem_erro = "Algum atributo da Seguradora não foi informado";
-
-        if (mensagem_erro == null) {
-            Seguradora visao = seguradora.getVisao();
-            seguradoras_cadastradasComboBox.addItem(visao);
-            seguradoras_cadastradasComboBox.setSelectedItem(visao);
-        } else {
-            informarErro(mensagem_erro);
-        }
-    }
-
     private Seguradora obterSeguradoraInformada() {
         String nome = nomeTextField.getText();
         if (nome.isEmpty()) return null;
@@ -103,80 +84,14 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
     private void informarErro (String mensagem) {
         JOptionPane.showMessageDialog (this, mensagem, "Erro", JOptionPane.ERROR_MESSAGE);
     }
-
-    private void consultarSeguradora(java.awt.event.ActionEvent evt) {
-        Seguradora visao =
-                (Seguradora) seguradoras_cadastradasComboBox.getSelectedItem();
-        Seguradora seguradora = null;
-        String mensagem_erro = null;
-
-        if (visao != null) {
-            seguradora = Seguradora.buscarSeguradora(visao.getNome());
-            if (seguradora == null)
-                mensagem_erro = "Seguradora não cadastrada";
-        } else {
-            mensagem_erro = "Nenhuma seguradora selecionada";
-        }
-
-        if (mensagem_erro == null) {
-            nomeTextField.setText(seguradora.getNome());
-
-            String cidade = seguradora.getCidade();
-            if (cidade == null) cidade = "";
-            cidadeTextField.setText(cidade);
-
-            coberturaPercentualTextField.setText(
-                    Double.toString(seguradora.getCoberturaPercentual()));
-
-            pagamentoComboBox.setSelectedItem(
-                    seguradora.getFormaPagamentoPreferencial());
-
-            if (seguradora.getPossuiAtendimento24h())
-                simRadioButton.setSelected(true);
-            else
-                nãoRadioButton.setSelected(true);
-        } else {
-            informarErro(mensagem_erro);
-        }
-    
-    }
-
-    private void alterarSeguradora(java.awt.event.ActionEvent evt) {
-        Seguradora seguradora = obterSeguradoraInformada();
-        String mensagem_erro = null;
-        if (seguradora != null) mensagem_erro = controlador.alterarSeguradora(seguradora);
-        else mensagem_erro = "Algum atributo da Seguradora não foi informado";
-        if (mensagem_erro == null) {
-            Seguradora visao = getVisaoAlterada(seguradora.getNome());
-            if (visao != null) {
-                visao.setCidade(seguradora.getCidade());
-                seguradoras_cadastradasComboBox.updateUI();
-                seguradoras_cadastradasComboBox.setSelectedItem(visao);
-            }
-        } else informarErro(mensagem_erro);
-    }
-    
-    private Seguradora getVisaoAlterada(String nome) {
-        for (Seguradora visao : seguradoras_cadastradas) {
-            if (visao.getNome().equals(nome)) return visao;
+   
+    private Seguradora getVisãoAlterada(String nome) {
+        for (Seguradora visão : seguradoras_cadastradas) {
+            if (visão.getNome().equals(nome)) return visão;
         }
         return null;
     }
-    
-    private void limparCampos(java.awt.event.ActionEvent evt) {
-        nomeTextField.setText("");
-        cidadeTextField.setText("");
-        coberturaPercentualTextField.setText("");
-        pagamentoComboBox.setSelectedIndex(-1);
-        atendimentoButtonGroup.clearSelection();
-
-        for (java.awt.Component componente : atendimentoPanel.getComponents()) {
-            if (componente instanceof javax.swing.AbstractButton) {
-                ((javax.swing.AbstractButton) componente).setSelected(false);
-            }
-        }
-    }
-    
+       
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -215,18 +130,43 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         inserirButton.setText("Inserir");
+        inserirButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                inserirSeguradora(evt);
+            }
+        });
         comandosPanel.add(inserirButton);
 
         consultarButton.setText("Consultar");
+        consultarButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                consultarSeguradora(evt);
+            }
+        });
         comandosPanel.add(consultarButton);
 
         alterarButton.setText("Alterar");
+        alterarButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                alterarSeguradora(evt);
+            }
+        });
         comandosPanel.add(alterarButton);
 
         removerButton.setText("Remover");
+        removerButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removerSeguradora(evt);
+            }
+        });
         comandosPanel.add(removerButton);
 
         limparButton.setText("Limpar");
+        limparButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                limparCampos(evt);
+            }
+        });
         comandosPanel.add(limparButton);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -369,6 +309,108 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
     private void pagamentoComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pagamentoComboBoxActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_pagamentoComboBoxActionPerformed
+
+    private void inserirSeguradora(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inserirSeguradora
+        Seguradora seguradora = obterSeguradoraInformada();
+        String mensagem_erro = null;
+
+        if (seguradora != null)
+            mensagem_erro = controlador.inserirSeguradora(seguradora);
+        else
+            mensagem_erro = "Algum atributo da Seguradora não foi informado";
+
+        if (mensagem_erro == null) {
+            Seguradora visão = seguradora.getVisão();
+            seguradoras_cadastradasComboBox.addItem(visão);
+            seguradoras_cadastradasComboBox.setSelectedItem(visão);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_inserirSeguradora
+
+    private void consultarSeguradora(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarSeguradora
+        Seguradora visão =
+                (Seguradora) seguradoras_cadastradasComboBox.getSelectedItem();
+        Seguradora seguradora = null;
+        String mensagem_erro = null;
+
+        if (visão != null) {
+            seguradora = Seguradora.buscarSeguradora(visão.getNome());
+            if (seguradora == null)
+                mensagem_erro = "Seguradora não cadastrada";
+        } else {
+            mensagem_erro = "Nenhuma seguradora selecionada";
+        }
+
+        if (mensagem_erro == null) {
+            nomeTextField.setText(seguradora.getNome());
+
+            String cidade = seguradora.getCidade();
+            if (cidade == null) cidade = "";
+            cidadeTextField.setText(cidade);
+
+            coberturaPercentualTextField.setText(
+                    Double.toString(seguradora.getCoberturaPercentual()));
+
+            pagamentoComboBox.setSelectedItem(
+                    seguradora.getFormaPagamentoPreferencial());
+
+            if (seguradora.getPossuiAtendimento24h())
+                simRadioButton.setSelected(true);
+            else
+                nãoRadioButton.setSelected(true);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_consultarSeguradora
+
+    private void alterarSeguradora(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarSeguradora
+        Seguradora seguradora = obterSeguradoraInformada();
+        String mensagem_erro = null;
+        if (seguradora != null) mensagem_erro = controlador.alterarSeguradora(seguradora);
+        else mensagem_erro = "Algum atributo da Seguradora não foi informado";
+        if (mensagem_erro == null) {
+            Seguradora visão = getVisãoAlterada(seguradora.getNome());
+            if (visão != null) {
+                visão.setCidade(seguradora.getCidade());
+                seguradoras_cadastradasComboBox.updateUI();
+                seguradoras_cadastradasComboBox.setSelectedItem(visão);
+            }
+        } else informarErro(mensagem_erro);
+    }//GEN-LAST:event_alterarSeguradora
+
+    private void removerSeguradora(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removerSeguradora
+        Seguradora visão =
+                (Seguradora) seguradoras_cadastradasComboBox.getSelectedItem();
+        String mensagem_erro = null;
+
+        if (visão != null) {
+            mensagem_erro = controlador.removerSeguradora(visão.getNome());
+        } else {
+            mensagem_erro = "Nenhuma seguradora selecionada";
+        }
+
+        if (mensagem_erro == null) {
+            seguradoras_cadastradasComboBox.removeItem(visão);
+            limparCampos(null);
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_removerSeguradora
+
+    private void limparCampos(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limparCampos
+        nomeTextField.setText("");
+        cidadeTextField.setText("");
+        coberturaPercentualTextField.setText("");
+        pagamentoComboBox.setSelectedIndex(-1);
+        atendimentoButtonGroup.clearSelection();
+
+        for (java.awt.Component componente : atendimentoPanel.getComponents()) {
+            if (componente instanceof javax.swing.AbstractButton) {
+                ((javax.swing.AbstractButton) componente).setSelected(false);
+            }
+        }
+    }//GEN-LAST:event_limparCampos
 
     /**
      * @param args the command line arguments

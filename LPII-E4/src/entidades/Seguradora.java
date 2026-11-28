@@ -68,7 +68,7 @@ public class Seguradora {
         this.forma_pagamento_preferencial = forma_pagamento_preferencial;
     }
 
-    public Seguradora getVisao() {
+    public Seguradora getVisão() {
         return new Seguradora(
                 nome,
                 cidade,

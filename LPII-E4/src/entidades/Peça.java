@@ -139,4 +139,41 @@ public class Peça {
             return "Erro na inserção da peça no BD";
         }
     }
+
+    public static String alterarPeça(Peça peça) {
+        String sql = "UPDATE peças "
+                + "SET nome = ?, marca = ?, preço = ?, sob_encomenda = ? "
+                + "WHERE codigo = ?";
+
+        try {
+            PreparedStatement comando = BD.conexão.prepareStatement(sql);
+            comando.setString(1, peça.nome);
+            comando.setInt(2, peça.marca.ordinal());
+            comando.setDouble(3, peça.preço);
+            comando.setBoolean(4, peça.sob_encomenda);
+            comando.setInt(5, peça.código);
+            comando.executeUpdate();
+            comando.close();
+            return null;
+        } catch (SQLException exceção_sql) {
+            exceção_sql.printStackTrace();
+            return "Erro na alteração da peça no BD";
+        }
+    }
+    
+    public static String removerPeça(int código) {
+        String sql = "DELETE FROM peças WHERE codigo = ?";
+
+        try {
+            PreparedStatement comando = BD.conexão.prepareStatement(sql);
+            comando.setInt(1, código);
+            comando.executeUpdate();
+            comando.close();
+            return null;
+        } catch (SQLException exceção_sql) {
+            exceção_sql.printStackTrace();
+            return "Erro na remoção da peça no BD";
+        }
+    }
+    
 }

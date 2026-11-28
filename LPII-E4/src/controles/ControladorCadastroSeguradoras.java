@@ -36,4 +36,14 @@ public class ControladorCadastroSeguradoras {
             return "Nome de Seguradora não cadastrado";
     }
 
+    public String removerSeguradora(String nome) {
+        Seguradora seguradora = Seguradora.buscarSeguradora(nome);
+
+        if (seguradora != null) {
+            return Seguradora.removerSeguradora(nome);
+        } else {
+            return "Nome de Seguradora não cadastrado";
+        }
+    }
+    
 }
