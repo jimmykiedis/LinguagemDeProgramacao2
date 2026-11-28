@@ -60,18 +60,19 @@ public class Peça {
     }
 
     public static Peça[] getVisões() {
-        String sql = "SELECT codigo, nome FROM peças";
-        ResultSet lista_resultados = null;
+        String sql = "SELECT codigo FROM peças";
         ArrayList<Peça> visões = new ArrayList<>();
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
-            lista_resultados = comando.executeQuery();
+            ResultSet lista_resultados = comando.executeQuery();
 
             while (lista_resultados.next()) {
-                visões.add(new Peça(
-                        lista_resultados.getInt("codigo"),
-                        lista_resultados.getString("nome")));
+                Peça peça = buscarPeça(lista_resultados.getInt("codigo"));
+
+                if (peça != null) {
+                    visões.add(peça.getVisão());
+                }
             }
 
             lista_resultados.close();
@@ -88,38 +89,103 @@ public class Peça {
     }
     
     public static Peça buscarPeça(int código) {
-        String sql = "SELECT * FROM peças WHERE codigo = ?";
-        ResultSet lista_resultados = null;
-        Peça peça = null;
+        String sql = "SELECT nome, marca, preço, sob_encomenda "
+                + "FROM peças WHERE codigo = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
             comando.setInt(1, código);
+            ResultSet lista_resultados = comando.executeQuery();
+
+            if (!lista_resultados.next()) {
+                lista_resultados.close();
+                comando.close();
+                return null;
+            }
+
+            String nome = lista_resultados.getString("nome");
+
+            int índice_marca = lista_resultados.getInt("marca");
+            Marca marca = lista_resultados.wasNull()
+                    ? null
+                    : Marca.values()[índice_marca];
+
+            double preço = lista_resultados.getDouble("preço");
+            boolean sob_encomenda =
+                    lista_resultados.getBoolean("sob_encomenda");
+
+            lista_resultados.close();
+            comando.close();
+
+            sql = "SELECT categoria_mecânica, prazo_garantia, mecânico_próprio "
+                    + "FROM peça_mecânica WHERE codigoId = ?";
+            comando = BD.conexão.prepareStatement(sql);
+            comando.setInt(1, código);
             lista_resultados = comando.executeQuery();
 
-            while (lista_resultados.next()) {
-                int código_encontrado = lista_resultados.getInt("codigo");
-                String nome = lista_resultados.getString("nome");
-                int marca = lista_resultados.getInt("marca");
-                Marca marca_peça = lista_resultados.wasNull()
-                        ? null
-                        : Marca.values()[marca];
-                double preço = lista_resultados.getDouble("preço");
-                boolean sob_encomenda = lista_resultados.getBoolean("sob_encomenda");
-                peça = new Peça(código_encontrado, nome, marca_peça, preço, sob_encomenda);
+            if (lista_resultados.next()) {
+                PeçaMecânica.CategoriaMecânica categoria =
+                        PeçaMecânica.CategoriaMecânica.values()[
+                                lista_resultados.getInt("categoria_mecânica")];
+
+                int prazo = lista_resultados.getInt("prazo_garantia");
+                if (lista_resultados.wasNull()) {
+                    prazo = -1;
+                }
+
+                boolean mecânico_próprio =
+                        lista_resultados.getBoolean("mecânico_próprio");
+
+                lista_resultados.close();
+                comando.close();
+
+                return new PeçaMecânica(
+                        código, nome, marca, preço, sob_encomenda,
+                        categoria, prazo, mecânico_próprio);
             }
 
             lista_resultados.close();
             comando.close();
+
+            sql = "SELECT categoria_acessorio, cor, funileiro_próprio "
+                    + "FROM peça_acessórios WHERE codigoId = ?";
+            comando = BD.conexão.prepareStatement(sql);
+            comando.setInt(1, código);
+            lista_resultados = comando.executeQuery();
+
+            if (lista_resultados.next()) {
+                PeçaAcessório.CategoriaAcessório categoria =
+                        PeçaAcessório.CategoriaAcessório.values()[
+                                lista_resultados.getInt("categoria_acessorio")];
+
+                String cor = lista_resultados.getString("cor");
+                boolean funileiro_próprio =
+                        lista_resultados.getBoolean("funileiro_próprio");
+
+                lista_resultados.close();
+                comando.close();
+
+                return new PeçaAcessório(
+                        código, nome, marca, preço, sob_encomenda,
+                        categoria, cor, funileiro_próprio);
+            }
+
+            lista_resultados.close();
+            comando.close();
+
         } catch (SQLException exceção_sql) {
             exceção_sql.printStackTrace();
-            peça = null;
         }
 
-        return peça;
+        return null;
     }
 
     public static String inserirPeça(Peça peça) {
+        if (!(peça instanceof PeçaMecânica)
+                && !(peça instanceof PeçaAcessório)) {
+            return "Tipo de peça não informado";
+        }
+
         String sql = "INSERT INTO peças "
                 + "(codigo, nome, marca, preço, sob_encomenda) "
                 + "VALUES (?, ?, ?, ?, ?)";
@@ -133,14 +199,65 @@ public class Peça {
             comando.setBoolean(5, peça.sob_encomenda);
             comando.executeUpdate();
             comando.close();
-            return null;
         } catch (SQLException exceção_sql) {
             exceção_sql.printStackTrace();
             return "Erro na inserção da peça no BD";
         }
+
+        if (peça instanceof PeçaMecânica) {
+            PeçaMecânica mecânica = (PeçaMecânica) peça;
+            sql = "INSERT INTO peça_mecânica "
+                    + "(categoria_mecânica, prazo_garantia, mecânico_próprio, codigoId) "
+                    + "VALUES (?, ?, ?, ?)";
+
+            try {
+                PreparedStatement comando = BD.conexão.prepareStatement(sql);
+                comando.setInt(1, mecânica.getCategoriaMecânica().ordinal());
+
+                if (mecânica.getPrazoGarantia() < 0) {
+                    comando.setNull(2, java.sql.Types.INTEGER);
+                } else {
+                    comando.setInt(2, mecânica.getPrazoGarantia());
+                }
+
+                comando.setBoolean(3, mecânica.isMecânicoPróprio());
+                comando.setInt(4, mecânica.getCódigo());
+                comando.executeUpdate();
+                comando.close();
+            } catch (SQLException exceção_sql) {
+                exceção_sql.printStackTrace();
+                return "Erro na inserção da peça mecânica no BD";
+            }
+
+        } else {
+            PeçaAcessório acessório = (PeçaAcessório) peça;
+            sql = "INSERT INTO peça_acessórios "
+                    + "(categoria_acessorio, cor, funileiro_próprio, codigoId) "
+                    + "VALUES (?, ?, ?, ?)";
+
+            try {
+                PreparedStatement comando = BD.conexão.prepareStatement(sql);
+                comando.setInt(1, acessório.getCategoriaAcessório().ordinal());
+                comando.setString(2, acessório.getCor());
+                comando.setBoolean(3, acessório.isFunileiroPróprio());
+                comando.setInt(4, acessório.getCódigo());
+                comando.executeUpdate();
+                comando.close();
+            } catch (SQLException exceção_sql) {
+                exceção_sql.printStackTrace();
+                return "Erro na inserção da peça acessório no BD";
+            }
+        }
+
+        return null;
     }
 
     public static String alterarPeça(Peça peça) {
+        if (!(peça instanceof PeçaMecânica)
+                && !(peça instanceof PeçaAcessório)) {
+            return "Tipo de peça não informado";
+        }
+
         String sql = "UPDATE peças "
                 + "SET nome = ?, marca = ?, preço = ?, sob_encomenda = ? "
                 + "WHERE codigo = ?";
@@ -154,15 +271,87 @@ public class Peça {
             comando.setInt(5, peça.código);
             comando.executeUpdate();
             comando.close();
-            return null;
         } catch (SQLException exceção_sql) {
             exceção_sql.printStackTrace();
             return "Erro na alteração da peça no BD";
         }
+
+        if (peça instanceof PeçaMecânica) {
+            PeçaMecânica mecânica = (PeçaMecânica) peça;
+
+            sql = "UPDATE peça_mecânica "
+                    + "SET categoria_mecânica = ?, prazo_garantia = ?, "
+                    + "mecânico_próprio = ? WHERE codigoId = ?";
+
+            try {
+                PreparedStatement comando = BD.conexão.prepareStatement(sql);
+                comando.setInt(1, mecânica.getCategoriaMecânica().ordinal());
+
+                if (mecânica.getPrazoGarantia() < 0) {
+                    comando.setNull(2, java.sql.Types.INTEGER);
+                } else {
+                    comando.setInt(2, mecânica.getPrazoGarantia());
+                }
+
+                comando.setBoolean(3, mecânica.isMecânicoPróprio());
+                comando.setInt(4, mecânica.getCódigo());
+                comando.executeUpdate();
+                comando.close();
+            } catch (SQLException exceção_sql) {
+                exceção_sql.printStackTrace();
+                return "Erro na alteração da peça mecânica no BD";
+            }
+
+        } else {
+            PeçaAcessório acessório = (PeçaAcessório) peça;
+
+            sql = "UPDATE peça_acessórios "
+                    + "SET categoria_acessorio = ?, cor = ?, "
+                    + "funileiro_próprio = ? WHERE codigoId = ?";
+
+            try {
+                PreparedStatement comando = BD.conexão.prepareStatement(sql);
+                comando.setInt(1, acessório.getCategoriaAcessório().ordinal());
+                comando.setString(2, acessório.getCor());
+                comando.setBoolean(3, acessório.isFunileiroPróprio());
+                comando.setInt(4, acessório.getCódigo());
+                comando.executeUpdate();
+                comando.close();
+            } catch (SQLException exceção_sql) {
+                exceção_sql.printStackTrace();
+                return "Erro na alteração da peça acessório no BD";
+            }
+        }
+
+        return null;
     }
     
     public static String removerPeça(int código) {
-        String sql = "DELETE FROM peças WHERE codigo = ?";
+        String sql = "DELETE FROM peça_mecânica WHERE codigoId = ?";
+
+        try {
+            PreparedStatement comando = BD.conexão.prepareStatement(sql);
+            comando.setInt(1, código);
+            comando.executeUpdate();
+            comando.close();
+        } catch (SQLException exceção_sql) {
+            exceção_sql.printStackTrace();
+            return "Erro na remoção da peça mecânica no BD";
+        }
+
+        sql = "DELETE FROM peça_acessórios WHERE codigoId = ?";
+
+        try {
+            PreparedStatement comando = BD.conexão.prepareStatement(sql);
+            comando.setInt(1, código);
+            comando.executeUpdate();
+            comando.close();
+        } catch (SQLException exceção_sql) {
+            exceção_sql.printStackTrace();
+            return "Erro na remoção da peça acessório no BD";
+        }
+
+        sql = "DELETE FROM peças WHERE codigo = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -174,6 +363,5 @@ public class Peça {
             exceção_sql.printStackTrace();
             return "Erro na remoção da peça no BD";
         }
-    }
-    
+    } 
 }

@@ -1,21 +1,73 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package interfaces;
+
+import entidades.PeçaAcessório.CategoriaAcessório;
+import javax.swing.DefaultComboBoxModel;
 
 /**
  *
  * @author jimmy
  */
-public class PainelPeçasAcessórios extends javax.swing.JFrame {
+public class PainelPeçasAcessórios extends javax.swing.JPanel {
 
     /**
-     * Creates new form PainelPeçaAcessório
+     * Creates new form PainelPeçasAcessórios
      */
+    public entidades.PeçaAcessório.CategoriaAcessório
+            getSelectedCategoriaAcessório() {
+        Object categoria = categoriaAcessórioComboBox.getSelectedItem();
+        if (categoria == null) return null;
+        return (entidades.PeçaAcessório.CategoriaAcessório) categoria;
+    }
+
+    public void setSelectedCategoriaAcessório(
+            entidades.PeçaAcessório.CategoriaAcessório categoria) {
+        categoriaAcessórioComboBox.setSelectedItem(categoria);
+    }
+
+    public String getCor() {
+        String cor = corTextField.getText().trim();
+        return cor.isEmpty() ? null : cor;
+    }
+
+    public void setCor(String cor) {
+        corTextField.setText(cor == null ? "" : cor);
+    }
+
+    public boolean isFunileiroPróprio() {
+        return funileiro_próprioCheckBox.isSelected();
+    }
+
+    public void setFunileiroPróprio(boolean próprio) {
+        funileiro_próprioCheckBox.setSelected(próprio);
+    }
+
+    public void limparCampos() {
+        categoriaAcessórioComboBox.setSelectedIndex(-1);
+        corTextField.setText("");
+        funileiro_próprioCheckBox.setSelected(false);
+    }
+
     public PainelPeçasAcessórios() {
         initComponents();
+        categoriaAcessórioComboBox.setSelectedIndex(-1);
     }
+
+    public entidades.PeçaAcessório.CategoriaAcessório
+                getSelectedcategoriaAcessório() {
+            Object categoria = categoriaAcessórioComboBox.getSelectedItem();
+            if (categoria == null) return null;
+
+            return (entidades.PeçaAcessório.CategoriaAcessório) categoria;
+        }
+
+        public void setSelectedcategoriaAcessório(
+                entidades.PeçaAcessório.CategoriaAcessório categoria) {
+            categoriaAcessórioComboBox.setSelectedItem(categoria);
+        }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -25,61 +77,79 @@ public class PainelPeçasAcessórios extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        funileiro_próprioLabel = new javax.swing.JLabel();
+        corLabel = new javax.swing.JLabel();
+        categoriaAcessórioComboBox = new javax.swing.JComboBox();
+        corTextField = new javax.swing.JTextField();
+        funileiro_próprioCheckBox = new javax.swing.JCheckBox();
+        categoria_acessórioLabel = new javax.swing.JLabel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setLayout(new java.awt.GridBagLayout());
 
-        pack();
+        funileiro_próprioLabel.setText("Funileiro próprio");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 21, 0, 0);
+        add(funileiro_próprioLabel, gridBagConstraints);
+
+        corLabel.setText("Cor");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(20, 90, 0, 0);
+        add(corLabel, gridBagConstraints);
+
+        categoriaAcessórioComboBox.setMaximumRowCount(8);
+        categoriaAcessórioComboBox.setModel(new DefaultComboBoxModel(CategoriaAcessório.values()));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 18, 0, 6);
+        add(categoriaAcessórioComboBox, gridBagConstraints);
+
+        corTextField.setColumns(4);
+        corTextField.setPreferredSize(new java.awt.Dimension(62, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 43;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 18, 0, 0);
+        add(corTextField, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 18, 6, 0);
+        add(funileiro_próprioCheckBox, gridBagConstraints);
+
+        categoria_acessórioLabel.setText("Categoria acessório");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(11, 6, 0, 0);
+        add(categoria_acessórioLabel, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasAcessórios.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasAcessórios.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasAcessórios.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasAcessórios.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new PainelPeçasAcessórios().setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox categoriaAcessórioComboBox;
+    private javax.swing.JLabel categoria_acessórioLabel;
+    private javax.swing.JLabel corLabel;
+    private javax.swing.JTextField corTextField;
+    private javax.swing.JCheckBox funileiro_próprioCheckBox;
+    private javax.swing.JLabel funileiro_próprioLabel;
     // End of variables declaration//GEN-END:variables
 }

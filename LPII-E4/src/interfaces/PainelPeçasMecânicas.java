@@ -1,20 +1,66 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package interfaces;
+
+import entidades.PeçaMecânica.CategoriaMecânica;
+import javax.swing.DefaultComboBoxModel;
 
 /**
  *
  * @author jimmy
  */
-public class PainelPeçasMecânicas extends javax.swing.JFrame {
-
+public class PainelPeçasMecânicas extends javax.swing.JPanel {
+    
     /**
      * Creates new form PainelPeçasMecânicas
      */
     public PainelPeçasMecânicas() {
         initComponents();
+        categoriaMecânicaComboBox.setSelectedIndex(-1);
+    }
+    
+    public entidades.PeçaMecânica.CategoriaMecânica
+            getSelectedCategoriaMecânica() {
+        Object categoria = categoriaMecânicaComboBox.getSelectedItem();
+        if (categoria == null) return null;
+
+        return (entidades.PeçaMecânica.CategoriaMecânica) categoria;
+    }
+
+    public void setSelectedCategoriaMecânica(
+            entidades.PeçaMecânica.CategoriaMecânica categoria) {
+        categoriaMecânicaComboBox.setSelectedItem(categoria);
+    }
+
+    public int getPrazoGarantia() {
+        String texto = prazo_garantiaTextField.getText().trim();
+        if (texto.isEmpty()) return -1;
+
+        return Integer.parseInt(texto);
+    }
+
+    public void setPrazoGarantia(int prazo) {
+        if (prazo < 0) {
+            prazo_garantiaTextField.setText("");
+        } else {
+            prazo_garantiaTextField.setText(Integer.toString(prazo));
+        }
+    }
+
+    public boolean isMecânicoPróprio() {
+        return mecânico_próprioCheckBox.isSelected();
+    }
+
+    public void setMecânicoPróprio(boolean próprio) {
+        mecânico_próprioCheckBox.setSelected(próprio);
+    }
+
+    public void limparCampos() {
+        categoriaMecânicaComboBox.setSelectedIndex(-1);
+        prazo_garantiaTextField.setText("");
+        mecânico_próprioCheckBox.setSelected(false);
     }
 
     /**
@@ -25,106 +71,77 @@ public class PainelPeçasMecânicas extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         categoria_mecânicaLabel = new javax.swing.JLabel();
-        CategoriaMecânicaComboBox = new javax.swing.JComboBox();
+        categoriaMecânicaComboBox = new javax.swing.JComboBox();
         prazo_garantiaLabel = new javax.swing.JLabel();
         prazo_garantiaTextField = new javax.swing.JTextField();
         mecânico_próprioLabel = new javax.swing.JLabel();
         mecânico_próprioCheckBox = new javax.swing.JCheckBox();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setLayout(new java.awt.GridBagLayout());
 
         categoria_mecânicaLabel.setText("Categoria mecânica");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(11, 6, 0, 0);
+        add(categoria_mecânicaLabel, gridBagConstraints);
 
-        CategoriaMecânicaComboBox.setMaximumRowCount(8);
+        categoriaMecânicaComboBox.setMaximumRowCount(8);
+        categoriaMecânicaComboBox.setModel(new DefaultComboBoxModel(CategoriaMecânica.values()));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 16, 0, 6);
+        add(categoriaMecânicaComboBox, gridBagConstraints);
 
         prazo_garantiaLabel.setText("Prazo garantia (dias)");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(14, 6, 0, 0);
+        add(prazo_garantiaLabel, gridBagConstraints);
 
         prazo_garantiaTextField.setColumns(4);
-        prazo_garantiaTextField.setPreferredSize(new java.awt.Dimension(62, 20));
+        prazo_garantiaTextField.setPreferredSize(new java.awt.Dimension(62, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 43;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
+        add(prazo_garantiaTextField, gridBagConstraints);
 
         mecânico_próprioLabel.setText("Mecânico próprio");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(mecânico_próprioLabel)
-                        .addGap(18, 18, 18)
-                        .addComponent(mecânico_próprioCheckBox))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(prazo_garantiaLabel)
-                        .addGap(18, 18, 18)
-                        .addComponent(prazo_garantiaTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(categoria_mecânicaLabel)
-                        .addGap(18, 18, 18)
-                        .addComponent(CategoriaMecânicaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(76, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(66, 66, 66)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(categoria_mecânicaLabel)
-                    .addComponent(CategoriaMecânicaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(prazo_garantiaLabel)
-                    .addComponent(prazo_garantiaTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(mecânico_próprioLabel)
-                    .addComponent(mecânico_próprioCheckBox))
-                .addContainerGap(81, Short.MAX_VALUE))
-        );
-
-        pack();
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(15, 6, 0, 0);
+        add(mecânico_próprioLabel, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(15, 18, 6, 0);
+        add(mecânico_próprioCheckBox, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasMecânicas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasMecânicas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasMecânicas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(PainelPeçasMecânicas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new PainelPeçasMecânicas().setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox CategoriaMecânicaComboBox;
+    private javax.swing.JComboBox categoriaMecânicaComboBox;
     private javax.swing.JLabel categoria_mecânicaLabel;
     private javax.swing.JCheckBox mecânico_próprioCheckBox;
     private javax.swing.JLabel mecânico_próprioLabel;

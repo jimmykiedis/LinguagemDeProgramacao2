@@ -4,6 +4,8 @@
  */
 package interfaces;
 
+import entidades.PeçaMecânica;
+import entidades.PeçaAcessório;
 import controles.ControladorCadastroPeças;
 import entidades.Peça;
 import javax.swing.DefaultComboBoxModel;
@@ -17,13 +19,26 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
     private ControladorCadastroPeças controlador;
     private Peça[] peças_cadastradas;
+    private PainelPeçasMecânicas painelPeçasMecânicas;
+    private PainelPeçasAcessórios painelPeçasAcessórios;
+   
     /**
      * Creates new form JanelaCadastroPeças
      */
+    
     public JanelaCadastroPeças(ControladorCadastroPeças controlador) {
         this.controlador = controlador;
         peças_cadastradas = Peça.getVisões();
         initComponents();
+
+        painelPeçasMecânicas = new PainelPeçasMecânicas();
+        painelPeçasAcessórios = new PainelPeçasAcessórios();
+
+        especialização_peçasTabbedPane.addTab(
+                "Peça Mecânica", painelPeçasMecânicas);
+        especialização_peçasTabbedPane.addTab(
+                "Peça Acessório", painelPeçasAcessórios);
+
         limparCampos(null);
     }
        
@@ -46,7 +61,41 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
             double preço = Double.parseDouble(preçoTexto);
             boolean sob_encomenda = encomendaCheckBox.isSelected();
 
-            return new Peça(código, nome, marca, preço, sob_encomenda);
+            switch (especialização_peçasTabbedPane.getSelectedIndex()) {
+                case 0: {
+                    PeçaMecânica.CategoriaMecânica categoria =
+                            painelPeçasMecânicas.getSelectedCategoriaMecânica();
+
+                    if (categoria == null) {
+                        return null;
+                    }
+
+                    int prazo = painelPeçasMecânicas.getPrazoGarantia();
+
+                    return new PeçaMecânica(
+                            código, nome, marca, preço, sob_encomenda,
+                            categoria, prazo,
+                            painelPeçasMecânicas.isMecânicoPróprio());
+                }
+
+                case 1: {
+                    PeçaAcessório.CategoriaAcessório categoria =
+                            painelPeçasAcessórios.getSelectedCategoriaAcessório();
+
+                    if (categoria == null) {
+                        return null;
+                    }
+
+                    return new PeçaAcessório(
+                            código, nome, marca, preço, sob_encomenda,
+                            categoria,
+                            painelPeçasAcessórios.getCor(),
+                            painelPeçasAcessórios.isFunileiroPróprio());
+                }
+
+                default:
+                    return null;
+            }
         } catch (NumberFormatException exceção) {
             return null;
         }
@@ -119,7 +168,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         getContentPane().add(códigoLabel, gridBagConstraints);
 
         códigoTextField.setColumns(15);
-        códigoTextField.setPreferredSize(new java.awt.Dimension(183, 20));
+        códigoTextField.setPreferredSize(new java.awt.Dimension(183, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -139,7 +188,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         getContentPane().add(nomeLabel, gridBagConstraints);
 
         nomeTextField.setColumns(50);
-        nomeTextField.setPreferredSize(new java.awt.Dimension(568, 20));
+        nomeTextField.setPreferredSize(new java.awt.Dimension(568, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -159,7 +208,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         getContentPane().add(preçoLabel, gridBagConstraints);
 
         preçoTextField.setColumns(7);
-        preçoTextField.setPreferredSize(new java.awt.Dimension(95, 20));
+        preçoTextField.setPreferredSize(new java.awt.Dimension(95, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
@@ -246,12 +295,19 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridy = 14;
         gridBagConstraints.gridwidth = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(115, 8, 47, 0);
         getContentPane().add(comandosPanel, gridBagConstraints);
-        getContentPane().add(especialização_peçasTabbedPane, new java.awt.GridBagConstraints());
+
+        especialização_peçasTabbedPane.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        especialização_peçasTabbedPane.setPreferredSize(new java.awt.Dimension(280, 190));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 13;
+        gridBagConstraints.gridwidth = 2;
+        getContentPane().add(especialização_peçasTabbedPane, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -281,18 +337,49 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
         if (visão != null) {
             peça = Peça.buscarPeça(visão.getCódigo());
-            if (peça == null) mensagem_erro = "Peça não cadastrada";
+            if (peça == null) {
+                mensagem_erro = "Peça não cadastrada";
+            }
         } else {
             mensagem_erro = "Nenhuma peça selecionada";
         }
 
         if (mensagem_erro == null) {
-            códigoTextField.setText(peça.getCódigo() + "");
+            códigoTextField.setText(Integer.toString(peça.getCódigo()));
             nomeTextField.setText(peça.getNome());
             marcaComboBox.setSelectedItem(peça.getMarca());
-            preçoTextField.setText(peça.getPreço() + "");
+            preçoTextField.setText(Double.toString(peça.getPreço()));
             encomendaCheckBox.setSelected(peça.isSobEncomenda());
-        } else {
+
+            if (peça instanceof PeçaMecânica) {
+                PeçaMecânica mecânica = (PeçaMecânica) peça;
+
+                especialização_peçasTabbedPane.setSelectedIndex(0);
+                painelPeçasAcessórios.limparCampos();
+                painelPeçasMecânicas.setSelectedCategoriaMecânica(
+                        mecânica.getCategoriaMecânica());
+                painelPeçasMecânicas.setPrazoGarantia(
+                        mecânica.getPrazoGarantia());
+                painelPeçasMecânicas.setMecânicoPróprio(
+                        mecânica.isMecânicoPróprio());
+
+            } else if (peça instanceof PeçaAcessório) {
+                PeçaAcessório acessório = (PeçaAcessório) peça;
+
+                especialização_peçasTabbedPane.setSelectedIndex(1);
+                painelPeçasMecânicas.limparCampos();
+                painelPeçasAcessórios.setSelectedCategoriaAcessório(
+                        acessório.getCategoriaAcessório());
+                painelPeçasAcessórios.setCor(acessório.getCor());
+                painelPeçasAcessórios.setFunileiroPróprio(
+                        acessório.isFunileiroPróprio());
+
+            } else {
+                mensagem_erro = "O tipo da peça não foi reconhecido";
+            }
+        }
+
+        if (mensagem_erro != null) {
             informarErro(mensagem_erro);
         }
     }//GEN-LAST:event_consultarPeça
@@ -321,6 +408,9 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         marcaComboBox.setSelectedIndex(-1);
         preçoTextField.setText("");
         encomendaCheckBox.setSelected(false);
+
+        painelPeçasMecânicas.limparCampos();
+        painelPeçasAcessórios.limparCampos();
     }//GEN-LAST:event_limparCampos
 
     private void alterarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarPeça
@@ -340,6 +430,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
         if (mensagem_erro == null) {
             peças_cadastradasComboBox.removeItem(visão);
+
             Peça visão_atualizada = peça.getVisão();
             peças_cadastradasComboBox.addItem(visão_atualizada);
             peças_cadastradasComboBox.setSelectedItem(visão_atualizada);
