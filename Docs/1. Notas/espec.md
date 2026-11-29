@@ -27,7 +27,7 @@ forma_pagamento_preferencial
 - Peça: código, nome, marca, preço, sobEncomenda
 - PeçaMecânica : categoria_mecânica, prazo_garantia, mecânico_próprio
 - PeçaAcessórios : categoria_acessórios, cor, funileiro_próprio
-- Orçamento: status, data, sinistro, seguradora, possui_danos_ocultos
+- Orçamento: status, data, sinistro, seguradora, veículos_terceiros
 
 ## Enumerados
 

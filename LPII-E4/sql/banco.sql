@@ -27,7 +27,7 @@ CREATE TABLE sinistros (
 );
 
 CREATE TABLE peças (
-    codigo INT PRIMARY KEY,
+    código INT PRIMARY KEY,
     nome VARCHAR(50),
     marca INT,
     preço DECIMAL(10,2),
@@ -35,10 +35,10 @@ CREATE TABLE peças (
 );
 
 CREATE TABLE peças_sinistros (
-    peça_codigo INT NOT NULL,
+    peça_código INT NOT NULL,
     sinistro_id INT NOT NULL,
-    PRIMARY KEY (peça_codigo, sinistro_id),
-    FOREIGN KEY (peça_codigo) REFERENCES peças(codigo) ON DELETE CASCADE,
+    PRIMARY KEY (peça_código, sinistro_id),
+    FOREIGN KEY (peça_código) REFERENCES peças(codigo) ON DELETE CASCADE,
     FOREIGN KEY (sinistro_id) REFERENCES sinistros(id) ON DELETE CASCADE
 );
 
@@ -47,15 +47,15 @@ CREATE TABLE peça_mecânica (
     prazo_garantia INT,
     mecânico_próprio BOOLEAN NOT NULL DEFAULT FALSE,
     codigoId INT NOT NULL,
-    FOREIGN KEY (codigoId) REFERENCES peças (codigo)
+    FOREIGN KEY (códigoId) REFERENCES peças (código)
 );
 
 CREATE TABLE peça_acessórios (
-    categoria_acessorio INT NOT NULL,
+    categoria_acessório INT NOT NULL,
     cor VARCHAR(20),
     funileiro_próprio BOOLEAN NOT NULL DEFAULT FALSE,
     codigoId INT NOT NULL,
-    FOREIGN KEY (codigoId) REFERENCES peças (codigo)
+    FOREIGN KEY (códigoId) REFERENCES peças (código)
 );
 
 CREATE TABLE Orçamentos (
@@ -65,7 +65,7 @@ CREATE TABLE Orçamentos (
     seguradora VARCHAR(50) NOT NULL,
     status INT NOT NULL,
     valor_total DECIMAL(10,2) NOT NULL,
-    possui_danos_ocultos BOOLEAN NOT NULL DEFAULT FALSE,
+    veículos_terceiros BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (sinistro) REFERENCES sinistros(id),
     FOREIGN KEY (seguradora) REFERENCES seguradoras(nome)
 );

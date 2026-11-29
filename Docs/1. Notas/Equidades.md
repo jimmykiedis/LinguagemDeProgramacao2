@@ -40,7 +40,7 @@ Subclasse 2 | Peças Acessórios | Companhias de Streaming | Físico | Barroco |
 | data | nome | prazo_garantia | cor | segurado | cidade |
 | **sinistro** | marca | mecânico_próprio | funileiro_próprio | cidade | cobertura_percentual |
 | **seguradora** | preço | - | - | telefone | possui_atendimento_24h |
-| possui_danos_ocultos | sobEncomenda | - | - | grau_monta | forma_pagamento_preferencial |
+| veículo_terceiros | sobEncomenda | - | - | grau_monta | forma_pagamento_preferencial |
 | - | - | - | - | perda_total |  - |
 | - | - | - | - | **peças** | - |
 
