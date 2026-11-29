@@ -455,7 +455,7 @@ public class Orçamento {
         str.append(" - Pagamento Preferencial: ")
                 .append(seguradora.getFormaPagamentoPreferencial());
 
-        str.append("\n")
+        str.append(" -- ")
                 .append(sinistro.getSegurado())
                 .append(" {").append(sinistro.getGrauMonta()).append("} - ")
                 .append(textoOuVazio(sinistro.getCidade()))
@@ -473,7 +473,7 @@ public class Orçamento {
                 continue;
             }
 
-            str.append("\n\t");
+            str.append("\n\t-- ");
             if (peça instanceof PeçaMecânica) {
                 PeçaMecânica mecânica = (PeçaMecânica) peça;
                 str.append("Mecânica - ").append(peça.getNome())
