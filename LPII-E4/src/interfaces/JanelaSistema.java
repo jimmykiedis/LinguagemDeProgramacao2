@@ -6,6 +6,7 @@ package interfaces;
 
 import controles.ControladorCadastroPeças;
 import controles.ControladorCadastroSeguradoras;
+import controles.ControladorCadastroSinistros;
 import persistência.BD;
 
 /**
@@ -147,7 +148,7 @@ public class JanelaSistema extends javax.swing.JFrame {
 
     private void cadastrarSinistro(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarSinistro
         // TODO add your handling code here:
-        // new ControladorCadastroSinistros();
+         new ControladorCadastroSinistros();
     }//GEN-LAST:event_cadastrarSinistro
 
     private void terminarSistema(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_terminarSistema
