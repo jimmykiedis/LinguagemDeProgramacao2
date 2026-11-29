@@ -137,7 +137,7 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastrar Peças");
-        setPreferredSize(new java.awt.Dimension(700, 450));
+        setPreferredSize(new java.awt.Dimension(700, 560));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         peçasLabel.setText("Peças Cadastradas");
