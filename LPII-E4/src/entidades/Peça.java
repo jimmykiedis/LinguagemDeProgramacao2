@@ -58,6 +58,13 @@ public class Peça {
     public int getCódigo() {
         return código;
     }
+    
+    public String toStringFull() {
+        return código + " - " + nome + " [" + marca + "]"
+                + " - preço: " + preço
+                + " - sob encomenda: "
+                + (sob_encomenda ? "sim" : "não");
+    }
 
     public static Peça[] getVisões() {
         String sql = "SELECT código FROM peças";

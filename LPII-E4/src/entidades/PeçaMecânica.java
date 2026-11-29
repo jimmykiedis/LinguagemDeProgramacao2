@@ -29,23 +29,33 @@ public class PeçaMecânica extends Peça {
 
     public PeçaMecânica getVisão() {
         return new PeçaMecânica(
-                getCódigo(), getNome(),
+                getCódigo(), getNome(), getMarca(),
                 categoria_mecânica, prazo_garantia, mecânico_próprio);
     }
     
-    public PeçaMecânica(int código, String nome,
+    public PeçaMecânica(int código, String nome, Peça.Marca marca,
             CategoriaMecânica categoria, int prazo, boolean mecânicoPróprio) {
-        super(código, nome);
+        super(código, nome, marca, 0, false);
         this.categoria_mecânica = categoria;
         this.prazo_garantia = prazo;
         this.mecânico_próprio = mecânicoPróprio;
     }
 
+    public String toStringFull() {
+        String str = super.toStringFull() + " - Peça Mecânica: "
+                + categoria_mecânica + ", garantia: "
+                + prazo_garantia + " dias";
+
+        if (mecânico_próprio) {
+            str += " - Mecânico próprio";
+        }
+
+        return str;
+    }
+    
     public String toString() {
-        return "[" + getCódigo() + "] " + getNome()
-                + " - Peça Mecânica: " + categoria_mecânica
-                + ", garantia: " + prazo_garantia + " dias"
-                + ", mecânico próprio: " + (mecânico_próprio ? "sim" : "não");
+        return "[" + getCódigo() + "] Mecânica: "
+                + getNome() + " [" + getMarca() + "]";
     }
     
     public CategoriaMecânica getCategoriaMecânica() {

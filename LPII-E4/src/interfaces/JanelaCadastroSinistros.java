@@ -374,6 +374,8 @@ public class JanelaCadastroSinistros extends javax.swing.JFrame {
             perdaCheckBox.setSelected(sinistro.getPerdaTotal());
         } else
             informarErro(mensagem_erro);
+        
+        atualizarListaPeçasSinistro(sinistro.getId());
     }//GEN-LAST:event_consultarSinistro
 
     private void alterarSinistro(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarSinistro

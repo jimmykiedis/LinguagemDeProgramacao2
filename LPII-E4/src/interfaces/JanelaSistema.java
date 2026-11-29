@@ -4,6 +4,7 @@
  */
 package interfaces;
 
+import controles.ControladorCadastroOrçamentos;
 import controles.ControladorCadastroPeças;
 import controles.ControladorCadastroSeguradoras;
 import controles.ControladorCadastroSinistros;
@@ -138,12 +139,12 @@ public class JanelaSistema extends javax.swing.JFrame {
 
     private void cadastrarOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarOrçamento
         // TODO add your handling code here:
-        // new ControladorCadastroOrçamentos();
+        new ControladorCadastroOrçamentos();
     }//GEN-LAST:event_cadastrarOrçamento
 
     private void pesquisarOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarOrçamento
         // TODO add your handling code here:
-        // new JanelaPesquisaOrçamentos().setVisible(true);
+        new JanelaPesquisaOrçamentos().setVisible(true);
     }//GEN-LAST:event_pesquisarOrçamento
 
     private void cadastrarSinistro(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarSinistro

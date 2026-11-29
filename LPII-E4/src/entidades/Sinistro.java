@@ -60,6 +60,12 @@ public class Sinistro {
         return new Sinistro(id, segurado);
     }
     
+    public String toStringFull() {
+        return id + " - " + segurado + " - " + telefone
+                + " - " + cidade + " [" + grau_monta
+                + "] - " + perda_total;
+    }
+    
     public void setSegurado(String segurado) {
         this.segurado = segurado;
     }

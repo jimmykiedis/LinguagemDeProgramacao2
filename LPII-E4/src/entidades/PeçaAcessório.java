@@ -30,24 +30,31 @@ public class PeçaAcessório extends Peça {
 
     public PeçaAcessório getVisão() {
         return new PeçaAcessório(
-                getCódigo(), getNome(),
+                getCódigo(), getNome(), getMarca(),
                 categoria_acessório, cor, funileiro_próprio);
     }
 
-    public PeçaAcessório(int código, String nome,
+    public PeçaAcessório(int código, String nome, Peça.Marca marca,
             CategoriaAcessório categoria, String cor, boolean funileiroPróprio) {
-        super(código, nome);
+        super(código, nome, marca, 0, false);
         this.categoria_acessório = categoria;
         this.cor = cor;
         this.funileiro_próprio = funileiroPróprio;
     }
 
-    public String toString() {
-        return "[" + getCódigo() + "] " + getNome()
-                + " - Peça Acessório: " + categoria_acessório
-                + ", cor: " + (cor == null ? "" : cor)
+    public String toStringFull() {
+        String str = super.toStringFull() + " - Peça Acessório: "
+                + categoria_acessório + ", cor: "
+                + (cor == null ? "" : cor)
                 + ", funileiro próprio: "
                 + (funileiro_próprio ? "sim" : "não");
+
+        return str;
+    }
+
+    public String toString() {
+        return "[" + getCódigo() + "] Acessório: "
+                + getNome() + " [" + getMarca() + "]";
     }
 
     public CategoriaAcessório getCategoriaAcessório() {

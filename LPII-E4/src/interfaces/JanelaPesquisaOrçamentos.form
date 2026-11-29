@@ -52,7 +52,7 @@
               <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
               <Component id="filtros_seguradoraPanel" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="2" pref="2" max="-2" attributes="0"/>
-              <Component id="filtro_peçasPanel" min="-2" pref="175" max="-2" attributes="0"/>
+              <Component id="filtro_peçasPanel" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
               <Component id="filtros_sinistrosPanel" min="-2" pref="48" max="-2" attributes="0"/>
               <EmptySpace min="6" pref="6" max="-2" attributes="0"/>

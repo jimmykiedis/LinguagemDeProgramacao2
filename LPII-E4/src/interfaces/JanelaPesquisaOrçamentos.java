@@ -4,19 +4,47 @@
  */
 package interfaces;
 
+import entidades.Orçamento;
+import entidades.Peça;
+import entidades.Sinistro;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author jimmy
  */
 public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
 
+    PainelFiltrosPeçaMecânica filtros_peça_mecânicaPainel;
+    PainelFiltrosPeçaAcessório filtros_peça_acessórioPainel;
+    
     /**
      * Creates new form JanelaPesquisaOrçamentos
      */
     public JanelaPesquisaOrçamentos() {
         initComponents();
+
+        filtros_peça_mecânicaPainel = new PainelFiltrosPeçaMecânica();
+        filtros_peça_acessórioPainel = new PainelFiltrosPeçaAcessório();
+
+        especialização_peças_orçamentoTabbedPane.addTab(
+                "Filtros de Peças Mecânicas",
+                filtros_peça_mecânicaPainel);
+        especialização_peças_orçamentoTabbedPane.addTab(
+                "Filtros de Peças Acessórias",
+                filtros_peça_acessórioPainel);
+
+        limparFiltros(null);
     }
 
+    private void informarErro (String mensagem) {
+        JOptionPane.showMessageDialog (this, mensagem, "Erro", JOptionPane.ERROR_MESSAGE);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -241,58 +269,97 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void pesquisarOrçamentos(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarOrçamentos
-        Peça peça = obterPeçaInformada();
-        String mensagem_erro = null;
+        Boolean atendimento_24h = getPossuiAtendimento24h();
 
-        if (peça != null)
-        mensagem_erro = controlador.inserirPeça(peça);
-        else
-        mensagem_erro = "Algum atributo da peça não foi informado";
-
-        if (mensagem_erro == null) {
-            Peça visão = peça.getVisão();
-            peças_cadastradasComboBox.addItem(visão);
-            peças_cadastradasComboBox.setSelectedItem(visão);
-        } else {
-            informarErro(mensagem_erro);
+        Peça.Marca marca = null;
+        if (marca_desejadaComboBox.getSelectedItem() != null) {
+            marca = (Peça.Marca) marca_desejadaComboBox.getSelectedItem();
         }
+
+        Sinistro.GrauMonta grau_monta = null;
+        if (monta_desejadaComboBox.getSelectedItem() != null) {
+            grau_monta = (Sinistro.GrauMonta) monta_desejadaComboBox.getSelectedItem();
+        }
+
+        int índice_aba_selecionada =
+                especialização_peças_orçamentoTabbedPane.getSelectedIndex();
+        int prazo_garantia_mínimo = -1;
+        String cor = null;
+
+        if (índice_aba_selecionada == 0) {
+            prazo_garantia_mínimo =
+                    filtros_peça_mecânicaPainel.getPrazoGarantia();
+        } else if (índice_aba_selecionada == 1) {
+            cor = filtros_peça_acessórioPainel.getCor();
+        }
+
+        Timestamp data_mínima = getDataMínima();
+
+        ArrayList<Orçamento> orçamentos = Orçamento.pesquisarOrçamentos(
+                atendimento_24h,
+                marca,
+                grau_monta,
+                prazo_garantia_mínimo,
+                cor,
+                data_mínima);
+
+        mostrarOrçamentosSelecionados(orçamentos);
     }//GEN-LAST:event_pesquisarOrçamentos
 
+    private Boolean getPossuiAtendimento24h() {
+        if (simRadioButton.isSelected()) {
+            return true;
+        } else if (nãoRadioButton.isSelected()) {
+            return false;
+        }
+
+        return null;
+    }
+    
+    private Timestamp getDataMínima() {
+        Timestamp data_mínima = null;
+        String data_mínima_str = data_mínimaTextField.getText();
+
+        if (!data_mínima_str.isEmpty()) {
+            String[] data_mínima_partes = data_mínima_str.toString().split("-");
+            String dia = data_mínima_partes[0];
+            String mês = data_mínima_partes[1];
+            String ano = data_mínima_partes[2];
+
+            if ((dia.length() == 2) && (mês.length() == 2)
+                    && (ano.length() == 4)) {
+                data_mínima_str = ano + "-" + mês + "-" + dia + " 00:00:00";
+                data_mínima = Timestamp.valueOf(data_mínima_str);
+            }
+        }
+
+        return data_mínima;
+    }
+    
+    private void mostrarOrçamentosSelecionados(
+            ArrayList<Orçamento> orçamentos) {
+        DefaultListModel modelo_lista_orçamentos =
+                (DefaultListModel) orçamentosList.getModel();
+
+        for (Orçamento orçamento : orçamentos) {
+            modelo_lista_orçamentos.addElement(orçamento);
+        }
+    }
+    
     private void limparFiltros(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limparFiltros
-        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
-        Peça peça = obterPeçaInformada();
-        String mensagem_erro = null;
-
-        if (visão == null) {
-            mensagem_erro = "Nenhuma peça selecionada";
-        } else if (peça == null) {
-            mensagem_erro = "Algum atributo da peça não foi informado";
-        } else if (peça.getCódigo() != visão.getCódigo()) {
-            mensagem_erro = "O código da peça não pode ser alterado";
-        } else {
-            mensagem_erro = controlador.alterarPeça(peça);
-        }
-
-        if (mensagem_erro == null) {
-            peças_cadastradasComboBox.removeItem(visão);
-
-            Peça visão_atualizada = peça.getVisão();
-            peças_cadastradasComboBox.addItem(visão_atualizada);
-            peças_cadastradasComboBox.setSelectedItem(visão_atualizada);
-        } else {
-            informarErro(mensagem_erro);
-        }
+        simRadioButton.setSelected(false);
+        nãoRadioButton.setSelected(false);
+        marca_desejadaComboBox.setSelectedIndex(-1);
+        monta_desejadaComboBox.setSelectedIndex(-1);
+        data_mínimaTextField.setText("");
+        filtros_peça_mecânicaPainel.limparFiltros();
+        filtros_peça_acessórioPainel.limparFiltros();
     }//GEN-LAST:event_limparFiltros
 
     private void limparPesquisa(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limparPesquisa
-        códigoTextField.setText("");
-        nomeTextField.setText("");
-        marca_desejadaComboBox.setSelectedIndex(-1);
-        preçoTextField.setText("");
-        encomendaCheckBox.setSelected(false);
-
-        painelPeçasMecânicas.limparCampos();
-        painelPeçasAcessórios.limparCampos();
+        DefaultListModel modelo_lista_orçamentos =
+                (DefaultListModel) orçamentosList.getModel();
+        modelo_lista_orçamentos.clear();
     }//GEN-LAST:event_limparPesquisa
 
     /**

@@ -17,6 +17,15 @@ public class PainelFiltrosPeçaAcessório extends javax.swing.JPanel {
         initComponents();
     }
 
+    public String getCor() {
+        String cor = cor_filtroTextField.getText().trim();
+        return cor.isEmpty() ? null : cor;
+    }
+
+    public void limparFiltros() {
+        cor_filtroTextField.setText("");
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

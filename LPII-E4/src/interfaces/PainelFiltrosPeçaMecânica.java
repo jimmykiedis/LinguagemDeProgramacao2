@@ -16,6 +16,18 @@ public class PainelFiltrosPeçaMecânica extends javax.swing.JPanel {
     public PainelFiltrosPeçaMecânica() {
         initComponents();
     }
+    
+    public int getPrazoGarantia() {
+        String prazo = prazo_garantia_filtroTextField.getText().trim();
+        if (prazo.isEmpty()) {
+            return -1;
+        }
+        return Integer.parseInt(prazo);
+    }
+
+    public void limparFiltros() {
+        prazo_garantia_filtroTextField.setText("");
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

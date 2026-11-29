@@ -4,19 +4,116 @@
  */
 package interfaces;
 
+import controles.ControladorCadastroOrçamentos;
+import entidades.Orçamento;
+import entidades.Seguradora;
+import entidades.Sinistro;
+import java.sql.Timestamp;
+import java.util.Calendar;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author jimmy
  */
 public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
 
+    ControladorCadastroOrçamentos controlador;
+    DefaultListModel modelo_lista_orçamentos;
+    Sinistro[] sinistros_cadastrados;
+    Seguradora[] seguradoras_cadastradas;
+    
     /**
      * Creates new form JanelaCadastroOrçamentos
      */
-    public JanelaCadastroOrçamentos() {
+    public JanelaCadastroOrçamentos(ControladorCadastroOrçamentos controlador) {
+        this.controlador = controlador;
+        sinistros_cadastrados = Sinistro.getVisões();
+        seguradoras_cadastradas = Seguradora.getVisoes();
         initComponents();
+        inicializarListaOrçamentos();
+        limparCampos(null);
     }
 
+    private void inicializarListaOrçamentos() {
+        modelo_lista_orçamentos = (DefaultListModel) orçamentosList.getModel();
+        Orçamento[] visões = Orçamento.getVisões();
+
+        for (Orçamento visão : visões) {
+            modelo_lista_orçamentos.addElement(visão);
+        }
+    }
+
+    private Sinistro getVisãoSinistroSelecionada(Orçamento orçamento) {
+        for (Sinistro visão : sinistros_cadastrados) {
+            if (visão.getId() == orçamento.getSinistro().getId()) {
+                return visão;
+            }
+        }
+        return null;
+    }
+
+    private Seguradora getVisãoSeguradoraSelecionada(Orçamento orçamento) {
+        for (Seguradora visão : seguradoras_cadastradas) {
+            if (visão.getNome().equals(orçamento.getSeguradora().getNome())) {
+                return visão;
+            }
+        }
+        return null;
+    }
+    
+    private Orçamento obterOrçamentoInformado() {
+        String sequencial_str = indiceTextField.getText();
+        int sequencial = 0;
+        if (!sequencial_str.isEmpty()) {
+            sequencial = Integer.parseInt(sequencial_str);
+        }
+
+        Sinistro visão_sinistro =
+                (Sinistro) sinistros_selecionadoComboBox.getSelectedItem();
+        if (visão_sinistro == null) {
+            return null;
+        }
+
+        Seguradora visão_seguradora =
+                (Seguradora) seguradora_selecionadaComboBox.getSelectedItem();
+        if (visão_seguradora == null) {
+            return null;
+        }
+
+        Orçamento.Status status = null;
+        if (aprovaçãoComboBox1.getSelectedItem() != null) {
+            status = (Orçamento.Status) aprovaçãoComboBox1.getSelectedItem();
+        } else {
+            return null;
+        }
+
+        String valor_total_str = totalTextField.getText();
+        if (valor_total_str.isEmpty()) {
+            return null;
+        }
+        double valor_total = Double.parseDouble(valor_total_str);
+
+        boolean veículos_terceiros = terceiroCheckBox.isSelected();
+        Timestamp data = new Timestamp(Calendar.getInstance()
+                .getTimeInMillis());
+
+        return new Orçamento(
+                sequencial,
+                visão_sinistro,
+                visão_seguradora,
+                status,
+                data,
+                valor_total,
+                veículos_terceiros);
+    }
+
+    private void informarErro (String mensagem) {
+        JOptionPane.showMessageDialog (this, mensagem, "Erro", JOptionPane.ERROR_MESSAGE);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -45,10 +142,10 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         DataLabel = new javax.swing.JLabel();
         dataTextField = new javax.swing.JTextField();
         comandosPanel = new javax.swing.JPanel();
-        inserirPeça = new javax.swing.JButton();
-        consultarPeça = new javax.swing.JButton();
-        alterarPeça = new javax.swing.JButton();
-        removerPeça = new javax.swing.JButton();
+        inserirOrçamento = new javax.swing.JButton();
+        consultarOrçamento = new javax.swing.JButton();
+        alterarOrçamento = new javax.swing.JButton();
+        removerOrçamento = new javax.swing.JButton();
         limparCampos = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -111,7 +208,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         getContentPane().add(sinistro_selecionadoLabel, gridBagConstraints);
 
         sinistros_selecionadoComboBox.setMaximumRowCount(20);
-        sinistros_selecionadoComboBox.setModel(new DefaultComboBoxModel (sinistros_cadastrados));
+        sinistros_selecionadoComboBox.setModel(new DefaultComboBoxModel(sinistros_cadastrados));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -131,7 +228,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         getContentPane().add(seguradora_selecionadaLabel, gridBagConstraints);
 
         seguradora_selecionadaComboBox.setMaximumRowCount(20);
-        seguradora_selecionadaComboBox.setModel(new DefaultComboBoxModel (sinistros_cadastrados));
+        seguradora_selecionadaComboBox.setModel(new DefaultComboBoxModel(seguradoras_cadastradas));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
@@ -151,7 +248,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         getContentPane().add(aprovaçãoLabel, gridBagConstraints);
 
         aprovaçãoComboBox1.setMaximumRowCount(20);
-        aprovaçãoComboBox1.setModel(new DefaultComboBoxModel (sinistros_cadastrados));
+        aprovaçãoComboBox1.setModel(new DefaultComboBoxModel(Orçamento.Status.values()));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 8;
@@ -204,6 +301,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(17, 128, 0, 0);
         getContentPane().add(DataLabel, gridBagConstraints);
 
+        dataTextField.setEditable(false);
         dataTextField.setColumns(15);
         dataTextField.setPreferredSize(new java.awt.Dimension(183, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -216,37 +314,37 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 0, 0);
         getContentPane().add(dataTextField, gridBagConstraints);
 
-        inserirPeça.setText("Inserir");
-        inserirPeça.addActionListener(new java.awt.event.ActionListener() {
+        inserirOrçamento.setText("Inserir");
+        inserirOrçamento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                inserirPeça(evt);
+                inserirOrçamento(evt);
             }
         });
-        comandosPanel.add(inserirPeça);
+        comandosPanel.add(inserirOrçamento);
 
-        consultarPeça.setText("Consultar");
-        consultarPeça.addActionListener(new java.awt.event.ActionListener() {
+        consultarOrçamento.setText("Consultar");
+        consultarOrçamento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                consultarPeça(evt);
+                consultarOrçamento(evt);
             }
         });
-        comandosPanel.add(consultarPeça);
+        comandosPanel.add(consultarOrçamento);
 
-        alterarPeça.setText("Alterar");
-        alterarPeça.addActionListener(new java.awt.event.ActionListener() {
+        alterarOrçamento.setText("Alterar");
+        alterarOrçamento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                alterarPeça(evt);
+                alterarOrçamento(evt);
             }
         });
-        comandosPanel.add(alterarPeça);
+        comandosPanel.add(alterarOrçamento);
 
-        removerPeça.setText("Remover");
-        removerPeça.addActionListener(new java.awt.event.ActionListener() {
+        removerOrçamento.setText("Remover");
+        removerOrçamento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                removerPeça(evt);
+                removerOrçamento(evt);
             }
         });
-        comandosPanel.add(removerPeça);
+        comandosPanel.add(removerOrçamento);
 
         limparCampos.setText("Limpar");
         limparCampos.addActionListener(new java.awt.event.ActionListener() {
@@ -267,131 +365,105 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void inserirPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inserirPeça
-        Peça peça = obterPeçaInformada();
+    private void inserirOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inserirOrçamento
+        Orçamento orçamento = obterOrçamentoInformado();
         String mensagem_erro = null;
 
-        if (peça != null)
-        mensagem_erro = controlador.inserirPeça(peça);
-        else
-        mensagem_erro = "Algum atributo da peça não foi informado";
+        if (orçamento != null) {
+            mensagem_erro = controlador.inserirOrçamento(orçamento);
+        } else {
+            mensagem_erro = "Algum atributo do orçamento não foi informado";
+        }
 
         if (mensagem_erro == null) {
-            Peça visão = peça.getVisão();
-            peças_cadastradasComboBox.addItem(visão);
-            peças_cadastradasComboBox.setSelectedItem(visão);
+            int sequencial = Orçamento.últimoSequencial();
+            orçamento.setSequencial(sequencial);
+            modelo_lista_orçamentos.addElement(orçamento.getVisão());
+            orçamentosList.setSelectedIndex(modelo_lista_orçamentos.size() - 1);
+            indiceTextField.setText("" + sequencial);
+            dataTextField.setText(Orçamento.formatarDataHora(
+                    orçamento.getData().toString()));
         } else {
             informarErro(mensagem_erro);
         }
-    }//GEN-LAST:event_inserirPeça
+    }//GEN-LAST:event_inserirOrçamento
 
-    private void consultarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarPeça
-        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
-        Peça peça = null;
+    private void consultarOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarOrçamento
+        Orçamento visão_orçamento =
+                (Orçamento) orçamentosList.getSelectedValue();
+        Orçamento orçamento = null;
         String mensagem_erro = null;
 
-        if (visão != null) {
-            peça = Peça.buscarPeça(visão.getCódigo());
-            if (peça == null) {
-                mensagem_erro = "Peça não cadastrada";
+        if (visão_orçamento != null) {
+            orçamento = Orçamento.buscarOrçamento(
+                    visão_orçamento.getSequencial());
+            if (orçamento == null) {
+                mensagem_erro = "Orçamento não cadastrado";
             }
         } else {
-            mensagem_erro = "Nenhuma peça selecionada";
+            mensagem_erro = "Nenhum orçamento selecionado";
         }
 
         if (mensagem_erro == null) {
-            códigoTextField.setText(Integer.toString(peça.getCódigo()));
-            nomeTextField.setText(peça.getNome());
-            marcaComboBox.setSelectedItem(peça.getMarca());
-            totalTextField.setText(Double.toString(peça.getPreço()));
-            encomendaCheckBox.setSelected(peça.isSobEncomenda());
+            indiceTextField.setText(orçamento.getSequencial() + "");
+            sinistros_selecionadoComboBox.setSelectedItem(
+                    getVisãoSinistroSelecionada(orçamento));
+            seguradora_selecionadaComboBox.setSelectedItem(
+                    getVisãoSeguradoraSelecionada(orçamento));
+            aprovaçãoComboBox1.setSelectedItem(orçamento.getStatus());
+            totalTextField.setText(
+                    Double.toString(orçamento.getValorTotal()));
+            terceiroCheckBox.setSelected(
+                    orçamento.getVeículosTerceiros());
+            dataTextField.setText(Orçamento.formatarDataHora(
+                    orçamento.getData().toString()));
+        } else {
+            informarErro(mensagem_erro);
+        }
+    }//GEN-LAST:event_consultarOrçamento
 
-            if (peça instanceof PeçaMecânica) {
-                PeçaMecânica mecânica = (PeçaMecânica) peça;
+    private void alterarOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarOrçamento
+        Orçamento orçamento = obterOrçamentoInformado();
+        String mensagem_erro = null;
 
-                especialização_peçasTabbedPane.setSelectedIndex(0);
-                painelPeçasAcessórios.limparCampos();
-                painelPeçasMecânicas.setSelectedCategoriaMecânica(
-                    mecânica.getCategoriaMecânica());
-                painelPeçasMecânicas.setPrazoGarantia(
-                    mecânica.getPrazoGarantia());
-                painelPeçasMecânicas.setMecânicoPróprio(
-                    mecânica.isMecânicoPróprio());
-
-            } else if (peça instanceof PeçaAcessório) {
-                PeçaAcessório acessório = (PeçaAcessório) peça;
-
-                especialização_peçasTabbedPane.setSelectedIndex(1);
-                painelPeçasMecânicas.limparCampos();
-                painelPeçasAcessórios.setSelectedCategoriaAcessório(
-                    acessório.getCategoriaAcessório());
-                painelPeçasAcessórios.setCor(acessório.getCor());
-                painelPeçasAcessórios.setFunileiroPróprio(
-                    acessório.isFunileiroPróprio());
-
-            } else {
-                mensagem_erro = "O tipo da peça não foi reconhecido";
-            }
+        if (orçamento != null) {
+            mensagem_erro = controlador.alterarOrçamento(orçamento);
+        } else {
+            mensagem_erro = "Algum atributo do orçamento não foi informado";
         }
 
         if (mensagem_erro != null) {
             informarErro(mensagem_erro);
         }
-    }//GEN-LAST:event_consultarPeça
+    }//GEN-LAST:event_alterarOrçamento
 
-    private void alterarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarPeça
-        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
-        Peça peça = obterPeçaInformada();
-        String mensagem_erro = null;
-
-        if (visão == null) {
-            mensagem_erro = "Nenhuma peça selecionada";
-        } else if (peça == null) {
-            mensagem_erro = "Algum atributo da peça não foi informado";
-        } else if (peça.getCódigo() != visão.getCódigo()) {
-            mensagem_erro = "O código da peça não pode ser alterado";
-        } else {
-            mensagem_erro = controlador.alterarPeça(peça);
-        }
-
-        if (mensagem_erro == null) {
-            peças_cadastradasComboBox.removeItem(visão);
-
-            Peça visão_atualizada = peça.getVisão();
-            peças_cadastradasComboBox.addItem(visão_atualizada);
-            peças_cadastradasComboBox.setSelectedItem(visão_atualizada);
-        } else {
-            informarErro(mensagem_erro);
-        }
-    }//GEN-LAST:event_alterarPeça
-
-    private void removerPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removerPeça
-        Peça visão = (Peça) peças_cadastradasComboBox.getSelectedItem();
+    private void removerOrçamento(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removerOrçamento
+        Orçamento visão = (Orçamento) orçamentosList.getSelectedValue();
         String mensagem_erro = null;
 
         if (visão != null) {
-            mensagem_erro = controlador.removerPeça(visão.getCódigo());
+            mensagem_erro =
+                    controlador.removerOrçamento(visão.getSequencial());
         } else {
-            mensagem_erro = "Nenhuma peça selecionada";
+            mensagem_erro = "Nenhum orçamento selecionado";
         }
 
         if (mensagem_erro == null) {
-            peças_cadastradasComboBox.removeItem(visão);
+            modelo_lista_orçamentos.removeElement(visão);
             limparCampos(null);
         } else {
             informarErro(mensagem_erro);
         }
-    }//GEN-LAST:event_removerPeça
+    }//GEN-LAST:event_removerOrçamento
 
     private void limparCampos(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_limparCampos
-        códigoTextField.setText("");
-        nomeTextField.setText("");
-        marcaComboBox.setSelectedIndex(-1);
+        indiceTextField.setText("");
+        sinistros_selecionadoComboBox.setSelectedIndex(-1);
+        seguradora_selecionadaComboBox.setSelectedIndex(-1);
+        aprovaçãoComboBox1.setSelectedIndex(-1);
         totalTextField.setText("");
-        encomendaCheckBox.setSelected(false);
-
-        painelPeçasMecânicas.limparCampos();
-        painelPeçasAcessórios.limparCampos();
+        terceiroCheckBox.setSelected(false);
+        dataTextField.setText("");
     }//GEN-LAST:event_limparCampos
 
     /**
@@ -424,27 +496,27 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new JanelaCadastroOrçamentos().setVisible(true);
+                new ControladorCadastroOrçamentos();
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel DataLabel;
-    private javax.swing.JButton alterarPeça;
+    private javax.swing.JButton alterarOrçamento;
     private javax.swing.JComboBox aprovaçãoComboBox1;
     private javax.swing.JLabel aprovaçãoLabel;
     private javax.swing.JPanel comandosPanel;
-    private javax.swing.JButton consultarPeça;
+    private javax.swing.JButton consultarOrçamento;
     private javax.swing.JTextField dataTextField;
     private javax.swing.JLabel indiceLabel;
     private javax.swing.JTextField indiceTextField;
-    private javax.swing.JButton inserirPeça;
+    private javax.swing.JButton inserirOrçamento;
     private javax.swing.JScrollPane jScrollPane;
     private javax.swing.JButton limparCampos;
     private javax.swing.JLabel orçamentosLabel;
     private javax.swing.JList orçamentosList;
-    private javax.swing.JButton removerPeça;
+    private javax.swing.JButton removerOrçamento;
     private javax.swing.JComboBox seguradora_selecionadaComboBox;
     private javax.swing.JLabel seguradora_selecionadaLabel;
     private javax.swing.JLabel sinistro_selecionadoLabel;
