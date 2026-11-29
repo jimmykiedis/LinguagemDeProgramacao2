@@ -150,18 +150,21 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastrar Orçamentos");
+        setPreferredSize(new java.awt.Dimension(750, 650));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         orçamentosLabel.setText("Orçamentos Cadastrados");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(28, 19, 0, 0);
         getContentPane().add(orçamentosLabel, gridBagConstraints);
 
         orçamentosList.setModel(new DefaultListModel());
         orçamentosList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        orçamentosList.setPreferredSize(null);
+        orçamentosList.setRequestFocusEnabled(false);
         orçamentosList.setVisibleRowCount(4);
         jScrollPane.setViewportView(orçamentosList);
 
@@ -171,24 +174,28 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints.gridwidth = 7;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipadx = 427;
-        gridBagConstraints.ipady = 80;
+        gridBagConstraints.ipadx = 508;
+        gridBagConstraints.ipady = 128;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(28, 6, 0, 63);
+        gridBagConstraints.insets = new java.awt.Insets(28, 6, 0, 88);
         getContentPane().add(jScrollPane, gridBagConstraints);
 
         indiceLabel.setText("Índice");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(19, 120, 0, 0);
         getContentPane().add(indiceLabel, gridBagConstraints);
 
         indiceTextField.setEditable(false);
+        indiceTextField.setBackground(new java.awt.Color(163, 184, 204));
         indiceTextField.setColumns(6);
+        indiceTextField.setMaximumSize(null);
+        indiceTextField.setMinimumSize(null);
+        indiceTextField.setPreferredSize(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -203,7 +210,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(17, 46, 0, 0);
         getContentPane().add(sinistro_selecionadoLabel, gridBagConstraints);
 
@@ -223,7 +230,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(17, 26, 0, 0);
         getContentPane().add(seguradora_selecionadaLabel, gridBagConstraints);
 
@@ -243,7 +250,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(17, 41, 0, 0);
         getContentPane().add(aprovaçãoLabel, gridBagConstraints);
 
@@ -263,7 +270,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(17, 71, 0, 0);
         getContentPane().add(totalLabel, gridBagConstraints);
 
@@ -283,7 +290,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 12;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(15, 54, 0, 0);
         getContentPane().add(terceiroLabel6, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -297,11 +304,12 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 13;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(17, 128, 0, 0);
         getContentPane().add(DataLabel, gridBagConstraints);
 
         dataTextField.setEditable(false);
+        dataTextField.setBackground(new java.awt.Color(163, 184, 204));
         dataTextField.setColumns(15);
         dataTextField.setPreferredSize(new java.awt.Dimension(183, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -359,7 +367,7 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
         gridBagConstraints.gridy = 15;
         gridBagConstraints.gridwidth = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(54, 6, 34, 0);
+        gridBagConstraints.insets = new java.awt.Insets(54, 6, 0, 0);
         getContentPane().add(comandosPanel, gridBagConstraints);
 
         pack();
@@ -470,29 +478,6 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(JanelaCadastroOrçamentos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(JanelaCadastroOrçamentos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(JanelaCadastroOrçamentos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(JanelaCadastroOrçamentos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {

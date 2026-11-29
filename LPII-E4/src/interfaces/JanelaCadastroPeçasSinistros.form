@@ -40,6 +40,9 @@
     <Component class="javax.swing.JTextField" name="sinistro_selecionadoTextField">
       <Properties>
         <Property name="editable" type="boolean" value="false"/>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="cc" green="b8" red="a3" type="rgb"/>
+        </Property>
         <Property name="columns" type="int" value="6"/>
       </Properties>
       <Constraints>

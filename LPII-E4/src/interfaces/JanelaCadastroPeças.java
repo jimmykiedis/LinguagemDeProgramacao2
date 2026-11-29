@@ -137,14 +137,15 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastrar Peças");
+        setPreferredSize(new java.awt.Dimension(700, 450));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         peçasLabel.setText("Peças Cadastradas");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(72, 126, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(116, 136, 0, 0);
         getContentPane().add(peçasLabel, gridBagConstraints);
 
         peças_cadastradasComboBox.setMaximumRowCount(20);
@@ -152,59 +153,63 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 189;
+        gridBagConstraints.ipadx = 1;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(67, 33, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(111, 7, 0, 0);
         getContentPane().add(peças_cadastradasComboBox, gridBagConstraints);
 
         códigoLabel.setText("Código");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 184, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 194, 0, 0);
         getContentPane().add(códigoLabel, gridBagConstraints);
 
-        códigoTextField.setColumns(15);
-        códigoTextField.setPreferredSize(new java.awt.Dimension(183, 25));
+        códigoTextField.setColumns(6);
+        códigoTextField.setMinimumSize(new java.awt.Dimension(68, 26));
+        códigoTextField.setPreferredSize(new java.awt.Dimension(110, 26));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.ipadx = 17;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(7, 33, 0, 19);
+        gridBagConstraints.insets = new java.awt.Insets(12, 7, 0, 0);
         getContentPane().add(códigoTextField, gridBagConstraints);
 
         nomeLabel.setText("Nome");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(17, 190, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 200, 0, 0);
         getContentPane().add(nomeLabel, gridBagConstraints);
 
-        nomeTextField.setColumns(50);
-        nomeTextField.setPreferredSize(new java.awt.Dimension(568, 25));
+        nomeTextField.setColumns(20);
+        nomeTextField.setMinimumSize(new java.awt.Dimension(68, 26));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 5;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.ipadx = 200;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 19);
+        gridBagConstraints.insets = new java.awt.Insets(12, 7, 0, 0);
         getContentPane().add(nomeTextField, gridBagConstraints);
 
         preçoLabel.setText("Preço");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(17, 193, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 203, 0, 0);
         getContentPane().add(preçoLabel, gridBagConstraints);
 
         preçoTextField.setColumns(7);
@@ -212,19 +217,19 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 549;
+        gridBagConstraints.ipadx = 77;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 19);
+        gridBagConstraints.insets = new java.awt.Insets(12, 7, 0, 0);
         getContentPane().add(preçoTextField, gridBagConstraints);
 
         marcaLabel.setText("Marca");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(17, 190, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 200, 0, 0);
         getContentPane().add(marcaLabel, gridBagConstraints);
 
         marcaComboBox.setMaximumRowCount(8);
@@ -234,23 +239,26 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         gridBagConstraints.gridy = 8;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 1;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(12, 7, 0, 0);
         getContentPane().add(marcaComboBox, gridBagConstraints);
 
         encomendaLabel.setText("Sob encomenda");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 137, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(22, 147, 0, 0);
         getContentPane().add(encomendaLabel, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 1;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 33, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(18, 7, 0, 0);
         getContentPane().add(encomendaCheckBox, gridBagConstraints);
 
         inserirPeça.setText("Inserir");
@@ -294,19 +302,22 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         comandosPanel.add(limparCampos);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 14;
-        gridBagConstraints.gridwidth = 4;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(115, 8, 47, 0);
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridwidth = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(12, 209, 126, 134);
         getContentPane().add(comandosPanel, gridBagConstraints);
 
         especialização_peçasTabbedPane.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         especialização_peçasTabbedPane.setPreferredSize(new java.awt.Dimension(280, 190));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 13;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridy = 11;
+        gridBagConstraints.ipadx = 1;
+        gridBagConstraints.ipady = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(32, 10, 0, 0);
         getContentPane().add(especialização_peçasTabbedPane, gridBagConstraints);
 
         pack();

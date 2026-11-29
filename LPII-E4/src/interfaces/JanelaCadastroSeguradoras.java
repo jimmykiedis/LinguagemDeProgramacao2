@@ -126,7 +126,7 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastrar Seguradoras");
-        setPreferredSize(new java.awt.Dimension(645, 440));
+        setPreferredSize(new java.awt.Dimension(700, 450));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         inserirButton.setText("Inserir");
@@ -172,95 +172,98 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 12;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
-        gridBagConstraints.insets = new java.awt.Insets(67, 173, 29, 166);
+        gridBagConstraints.gridwidth = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(55, 163, 16, 156);
         getContentPane().add(comandosPanel, gridBagConstraints);
 
         seguradorasLabel.setText("Seguradoras Cadastradas");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(56, 93, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(44, 83, 0, 0);
         getContentPane().add(seguradorasLabel, gridBagConstraints);
 
         seguradoras_cadastradasComboBox.setModel(new DefaultComboBoxModel (seguradoras_cadastradas));
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.gridheight = 2;
+        gridBagConstraints.ipadx = 180;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(53, 19, 0, 1);
+        gridBagConstraints.insets = new java.awt.Insets(39, 17, 0, 0);
         getContentPane().add(seguradoras_cadastradasComboBox, gridBagConstraints);
 
         nomeLabel.setText("Nome");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(14, 192, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(16, 182, 0, 0);
         getContentPane().add(nomeLabel, gridBagConstraints);
 
         nomeTextField.setColumns(50);
         nomeTextField.setPreferredSize(new java.awt.Dimension(456, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 225;
+        gridBagConstraints.ipadx = 250;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(11, 17, 0, 0);
         getContentPane().add(nomeTextField, gridBagConstraints);
 
         cidadeLabel.setText("Cidade");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(8, 188, 0, 0);
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 179, 0, 0);
         getContentPane().add(cidadeLabel, gridBagConstraints);
 
         cidadeTextField.setColumns(50);
         cidadeTextField.setPreferredSize(new java.awt.Dimension(456, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 225;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 18, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
         getContentPane().add(cidadeTextField, gridBagConstraints);
 
         coberturaLabel.setText("Cobertura Percentual");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(8, 113, 0, 0);
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(17, 104, 0, 0);
         getContentPane().add(coberturaLabel, gridBagConstraints);
 
-        coberturaPercentualTextField.setColumns(50);
-        coberturaPercentualTextField.setPreferredSize(new java.awt.Dimension(456, 20));
+        coberturaPercentualTextField.setColumns(8);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 225;
+        gridBagConstraints.ipadx = 57;
+        gridBagConstraints.ipady = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 18, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
         getContentPane().add(coberturaPercentualTextField, gridBagConstraints);
 
         pagamentoLabel.setText("Pagamento");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(15, 164, 0, 0);
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 155, 0, 0);
         getContentPane().add(pagamentoLabel, gridBagConstraints);
 
         pagamentoComboBox.setModel(new DefaultComboBoxModel(Seguradora.FormaPagamentoPreferencial.values()));
@@ -270,19 +273,20 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 8;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(13, 18, 0, 0);
         getContentPane().add(pagamentoComboBox, gridBagConstraints);
 
         atendimentoLabel.setText("Atendimento 24h");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 133, 0, 0);
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(14, 124, 0, 0);
         getContentPane().add(atendimentoLabel, gridBagConstraints);
 
         atendimentoButtonGroup.add(simRadioButton);
@@ -295,12 +299,12 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
         atendimentoPanel.add(nãoRadioButton);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 10;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(12, 18, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(14, 18, 0, 0);
         getContentPane().add(atendimentoPanel, gridBagConstraints);
 
         pack();

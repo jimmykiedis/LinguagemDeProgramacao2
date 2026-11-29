@@ -98,6 +98,7 @@ public class JanelaCadastroPeçasSinistros extends javax.swing.JFrame {
         getContentPane().add(sinistros_selecionadoLabel, gridBagConstraints);
 
         sinistro_selecionadoTextField.setEditable(false);
+        sinistro_selecionadoTextField.setBackground(new java.awt.Color(163, 184, 204));
         sinistro_selecionadoTextField.setColumns(6);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
