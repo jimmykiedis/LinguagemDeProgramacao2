@@ -20,7 +20,7 @@ public class PeçaSinistro {
     private Sinistro sinistro;
     
     public static Peça[] buscarPeçasPorSinistro(int sinistro_id) {
-        String sql = "SELECT peça_codigo FROM peças_sinistros WHERE sinistro_id = ?";
+        String sql = "SELECT peça_código FROM peças_sinistros WHERE sinistro_id = ?";
         ResultSet lista_resultados = null;
         ArrayList<Peça> visões = new ArrayList();
 
@@ -31,7 +31,7 @@ public class PeçaSinistro {
 
             while (lista_resultados.next()) {
                 Peça peça = Peça.buscarPeça(
-                        lista_resultados.getInt("peça_codigo"));
+                        lista_resultados.getInt("peça_código"));
                 if (peça != null) visões.add(peça.getVisão());
             }
 
@@ -46,8 +46,8 @@ public class PeçaSinistro {
     
     public static boolean existePeçasSinistros(
             int chave_peca, int chave_sinistro) {
-        String sql = "SELECT peça_codigo FROM peças_sinistros "
-                + "WHERE peça_codigo = ? AND sinistro_id = ?";
+        String sql = "SELECT peça_código FROM peças_sinistros "
+                + "WHERE peça_código = ? AND sinistro_id = ?";
         ResultSet lista_resultados = null;
         boolean existe = false;
 
@@ -70,7 +70,7 @@ public class PeçaSinistro {
     
     public static String inserirPeçasSinistros(Peça peça, Sinistro sinistro) {
         String sql = "INSERT INTO peças_sinistros "
-                + "(peça_codigo, sinistro_id) VALUES (?, ?)";
+                + "(peça_código, sinistro_id) VALUES (?, ?)";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -87,7 +87,7 @@ public class PeçaSinistro {
     
     public static String removerPeçasSinistros(Peça peça, Sinistro sinistro) {
         String sql = "DELETE FROM peças_sinistros "
-                + "WHERE peça_codigo = ? AND sinistro_id = ?";
+                + "WHERE peça_código = ? AND sinistro_id = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);

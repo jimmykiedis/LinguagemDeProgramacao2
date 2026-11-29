@@ -60,7 +60,7 @@ public class Peça {
     }
 
     public static Peça[] getVisões() {
-        String sql = "SELECT codigo FROM peças";
+        String sql = "SELECT código FROM peças";
         ArrayList<Peça> visões = new ArrayList<>();
 
         try {
@@ -68,7 +68,7 @@ public class Peça {
             ResultSet lista_resultados = comando.executeQuery();
 
             while (lista_resultados.next()) {
-                Peça peça = buscarPeça(lista_resultados.getInt("codigo"));
+                Peça peça = buscarPeça(lista_resultados.getInt("código"));
 
                 if (peça != null) {
                     visões.add(peça.getVisão());
@@ -90,7 +90,7 @@ public class Peça {
     
     public static Peça buscarPeça(int código) {
         String sql = "SELECT nome, marca, preço, sob_encomenda "
-                + "FROM peças WHERE codigo = ?";
+                + "FROM peças WHERE código = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -118,7 +118,7 @@ public class Peça {
             comando.close();
 
             sql = "SELECT categoria_mecânica, prazo_garantia, mecânico_próprio "
-                    + "FROM peça_mecânica WHERE codigoId = ?";
+                    + "FROM peça_mecânica WHERE código = ?";
             comando = BD.conexão.prepareStatement(sql);
             comando.setInt(1, código);
             lista_resultados = comando.executeQuery();
@@ -147,8 +147,8 @@ public class Peça {
             lista_resultados.close();
             comando.close();
 
-            sql = "SELECT categoria_acessorio, cor, funileiro_próprio "
-                    + "FROM peça_acessórios WHERE codigoId = ?";
+            sql = "SELECT categoria_acessório, cor, funileiro_próprio "
+                    + "FROM peça_acessórios WHERE código = ?";
             comando = BD.conexão.prepareStatement(sql);
             comando.setInt(1, código);
             lista_resultados = comando.executeQuery();
@@ -156,7 +156,7 @@ public class Peça {
             if (lista_resultados.next()) {
                 PeçaAcessório.CategoriaAcessório categoria =
                         PeçaAcessório.CategoriaAcessório.values()[
-                                lista_resultados.getInt("categoria_acessorio")];
+                                lista_resultados.getInt("categoria_acessório")];
 
                 String cor = lista_resultados.getString("cor");
                 boolean funileiro_próprio =
@@ -187,7 +187,7 @@ public class Peça {
         }
 
         String sql = "INSERT INTO peças "
-                + "(codigo, nome, marca, preço, sob_encomenda) "
+                + "(código, nome, marca, preço, sob_encomenda) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
         try {
@@ -207,7 +207,7 @@ public class Peça {
         if (peça instanceof PeçaMecânica) {
             PeçaMecânica mecânica = (PeçaMecânica) peça;
             sql = "INSERT INTO peça_mecânica "
-                    + "(categoria_mecânica, prazo_garantia, mecânico_próprio, codigoId) "
+                    + "(categoria_mecânica, prazo_garantia, mecânico_próprio, código) "
                     + "VALUES (?, ?, ?, ?)";
 
             try {
@@ -232,7 +232,7 @@ public class Peça {
         } else {
             PeçaAcessório acessório = (PeçaAcessório) peça;
             sql = "INSERT INTO peça_acessórios "
-                    + "(categoria_acessorio, cor, funileiro_próprio, codigoId) "
+                    + "(categoria_acessório, cor, funileiro_próprio, código) "
                     + "VALUES (?, ?, ?, ?)";
 
             try {
@@ -260,7 +260,7 @@ public class Peça {
 
         String sql = "UPDATE peças "
                 + "SET nome = ?, marca = ?, preço = ?, sob_encomenda = ? "
-                + "WHERE codigo = ?";
+                + "WHERE código = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -281,7 +281,7 @@ public class Peça {
 
             sql = "UPDATE peça_mecânica "
                     + "SET categoria_mecânica = ?, prazo_garantia = ?, "
-                    + "mecânico_próprio = ? WHERE codigoId = ?";
+                    + "mecânico_próprio = ? WHERE código = ?";
 
             try {
                 PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -306,8 +306,8 @@ public class Peça {
             PeçaAcessório acessório = (PeçaAcessório) peça;
 
             sql = "UPDATE peça_acessórios "
-                    + "SET categoria_acessorio = ?, cor = ?, "
-                    + "funileiro_próprio = ? WHERE codigoId = ?";
+                    + "SET categoria_acessório = ?, cor = ?, "
+                    + "funileiro_próprio = ? WHERE código = ?";
 
             try {
                 PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -327,7 +327,7 @@ public class Peça {
     }
     
     public static String removerPeça(int código) {
-        String sql = "DELETE FROM peça_mecânica WHERE codigoId = ?";
+        String sql = "DELETE FROM peça_mecânica WHERE código = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -339,7 +339,7 @@ public class Peça {
             return "Erro na remoção da peça mecânica no BD";
         }
 
-        sql = "DELETE FROM peça_acessórios WHERE codigoId = ?";
+        sql = "DELETE FROM peça_acessórios WHERE código = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
@@ -351,7 +351,7 @@ public class Peça {
             return "Erro na remoção da peça acessório no BD";
         }
 
-        sql = "DELETE FROM peças WHERE codigo = ?";
+        sql = "DELETE FROM peças WHERE código = ?";
 
         try {
             PreparedStatement comando = BD.conexão.prepareStatement(sql);
