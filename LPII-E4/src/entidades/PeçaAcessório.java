@@ -54,7 +54,7 @@ public class PeçaAcessório extends Peça {
 
     public String toString() {
         return "[" + getCódigo() + "] Acessório: "
-                + getNome() + " [" + getMarca() + "]";
+                + getNome() + " (" + getMarca() + ")";
     }
 
     public CategoriaAcessório getCategoriaAcessório() {

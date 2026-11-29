@@ -8,7 +8,9 @@ import java.sql.Timestamp;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 import persistência.BD;
 /**
  *
@@ -77,17 +79,26 @@ public class Orçamento {
         this.veículos_terceiros = veículos_terceiros;
     }
 
-    public Orçamento(int sequencial, Sinistro sinistro, Seguradora seguradora) {
+    public Orçamento(
+            int sequencial,
+            Sinistro sinistro,
+            Seguradora seguradora,
+            Status status,
+            double valor_total) {
         this.sequencial = sequencial;
         this.sinistro = sinistro;
         this.seguradora = seguradora;
+        this.status = status;
+        this.valor_total = valor_total;
     }
     
     public Orçamento getVisão() {
         return new Orçamento(
                 sequencial,
                 sinistro.getVisão(),
-                seguradora.getVisão());
+                seguradora.getVisão(),
+                status,
+                valor_total);
     }
     
     public static boolean existeOrçamento(
@@ -244,7 +255,8 @@ public class Orçamento {
     }
     
     public static Orçamento[] getVisões() {
-        String sql = "SELECT sequencial, sinistro, seguradora FROM Orçamentos";
+        String sql = "SELECT sequencial, sinistro, seguradora, status, "
+                + "valor_total FROM Orçamentos";
         ResultSet lista_resultados = null;
         ArrayList<Orçamento> visões = new ArrayList();
 
@@ -258,7 +270,9 @@ public class Orçamento {
                         Sinistro.buscarSinistro(
                                 lista_resultados.getInt("sinistro")).getVisão(),
                         Seguradora.buscarSeguradora(
-                                lista_resultados.getString("seguradora")).getVisão()));
+                                lista_resultados.getString("seguradora")).getVisão(),
+                        Status.values()[lista_resultados.getInt("status")],
+                        lista_resultados.getDouble("valor_total")));
             }
 
             lista_resultados.close();
@@ -413,22 +427,99 @@ public class Orçamento {
         return pesquisa_ok;
     }
     
-    public String toStringFull() {
-        String str = sinistro.toStringFull() + " --- "
-                + seguradora.toStringFull() + "\n             ";
+    public String toString() {
+        return "[" + sequencial + "] " + sinistro.getSegurado()
+                + " {" + sinistro.getGrauMonta() + "} - "
+                + seguradora.getNome() + " {" + seguradora.getCidade()
+                + "} - " + status + " {" + formatarMoeda(valor_total) + "}";
+    }
 
-        Peça[] peças_sinistro =
-                PeçaSinistro.buscarPeçasPorSinistro(sinistro.getId());
-        for (Peça peça : peças_sinistro) {
-            str += " -- " + peça.toStringFull();
+    private static String formatarMoeda(double valor) {
+        return NumberFormat.getCurrencyInstance(new Locale("pt", "BR"))
+                .format(valor);
+    }
+
+    public String toStringFull() {
+        StringBuilder str = new StringBuilder();
+        str.append(seguradora.getNome())
+                .append(" [").append(textoOuVazio(seguradora.getCidade()))
+                .append("] - Cobertura Percentual: ")
+                .append(NumberFormat.getNumberInstance(new Locale("pt", "BR"))
+                        .format(seguradora.getCoberturaPercentual()))
+                .append("%");
+
+        if (seguradora.getPossuiAtendimento24h()) {
+            str.append(" - Atendimento 24h");
         }
 
-        str += "\n             ";
-        str += "status [" + status + "] - valor total [" + valor_total
-                + "] - veículos de terceiros [" + veículos_terceiros + "] - "
-                + formatarDataHora(data.toString());
+        str.append(" - Pagamento Preferencial: ")
+                .append(seguradora.getFormaPagamentoPreferencial());
 
-        return str;
+        str.append("\n")
+                .append(sinistro.getSegurado())
+                .append(" {").append(sinistro.getGrauMonta()).append("} - ")
+                .append(textoOuVazio(sinistro.getCidade()))
+                .append(" - ").append(textoOuVazio(sinistro.getTelefone()));
+
+        if (sinistro.getPerdaTotal()) {
+            str.append(" - Perda Total");
+        }
+
+        Peça[] visões_peças =
+                PeçaSinistro.buscarPeçasPorSinistro(sinistro.getId());
+        for (Peça visão_peça : visões_peças) {
+            Peça peça = Peça.buscarPeça(visão_peça.getCódigo());
+            if (peça == null) {
+                continue;
+            }
+
+            str.append("\n\t");
+            if (peça instanceof PeçaMecânica) {
+                PeçaMecânica mecânica = (PeçaMecânica) peça;
+                str.append("Mecânica - ").append(peça.getNome())
+                        .append(" [").append(peça.getMarca()).append("] - ")
+                        .append(formatarMoeda(peça.getPreço()));
+                if (peça.isSobEncomenda()) {
+                    str.append(" - Sob encomenda");
+                }
+                if (mecânica.getPrazoGarantia() >= 0) {
+                    str.append(" - Prazo de garantia: ")
+                            .append(mecânica.getPrazoGarantia()).append(" dias");
+                }
+                if (mecânica.isMecânicoPróprio()) {
+                    str.append(" - Mecânico próprio");
+                }
+            } else if (peça instanceof PeçaAcessório) {
+                PeçaAcessório acessório = (PeçaAcessório) peça;
+                str.append("Acessório - ").append(peça.getNome())
+                        .append(" [").append(peça.getMarca()).append("] - ")
+                        .append(formatarMoeda(peça.getPreço()));
+                if (peça.isSobEncomenda()) {
+                    str.append(" - Sob encomenda");
+                }
+                if (acessório.getCor() != null
+                        && !acessório.getCor().isEmpty()) {
+                    str.append(" - Cor: ").append(acessório.getCor());
+                }
+                if (acessório.isFunileiroPróprio()) {
+                    str.append(" - Funileiro próprio");
+                }
+            }
+        }
+
+        str.append("\n\tStatus: ").append(status)
+                .append(" - ").append(formatarMoeda(valor_total))
+                .append(" - ")
+                .append(data == null ? "" : formatarDataHora(data.toString()));
+        if (veículos_terceiros) {
+            str.append(" - Carro de terceiro");
+        }
+
+        return str.toString();
+    }
+
+    private static String textoOuVazio(String texto) {
+        return texto == null ? "" : texto;
     }
     
         public static int últimoSequencial() {

@@ -42,8 +42,7 @@ public class JanelaCadastroPeçasSinistros extends javax.swing.JFrame {
 
     private void atualizarTítuloSinistro() {
         Sinistro sinistro = Sinistro.buscarSinistro(id_sinistro);
-        sinistro_selecionadoTextField.setText(
-                "Sinistro : " + sinistro.getSegurado());
+        sinistro_selecionadoTextField.setText(sinistro.toString());
     }
 
     private void atualizarListaPeçasSinistro() {
@@ -81,6 +80,7 @@ public class JanelaCadastroPeçasSinistros extends javax.swing.JFrame {
         removerPeçaSinistro = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Inserir Peças no Sinistro");
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosed(java.awt.event.WindowEvent evt) {
                 atualizarJanelaCadastroSinistros(evt);

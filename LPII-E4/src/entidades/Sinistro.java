@@ -56,8 +56,16 @@ public class Sinistro {
         this.segurado = segurado;
     }
 
+    public Sinistro(
+            int id, String segurado, String cidade, GrauMonta grau_monta) {
+        this.id = id;
+        this.segurado = segurado;
+        this.cidade = cidade;
+        this.grau_monta = grau_monta;
+    }
+
     public Sinistro getVisão() {
-        return new Sinistro(id, segurado);
+        return new Sinistro(id, segurado, cidade, grau_monta);
     }
     
     public String toStringFull() {
@@ -65,9 +73,28 @@ public class Sinistro {
                 + " - " + cidade + " [" + grau_monta
                 + "] - " + perda_total;
     }
+
+    public String toString() {
+        String str = "[#" + id + "] " + segurado;
+        if (cidade != null && !cidade.isEmpty()) {
+            str += " - " + cidade;
+        }
+        if (grau_monta != null) {
+            str += " (" + grau_monta + ")";
+        }
+        return str;
+    }
     
     public void setSegurado(String segurado) {
         this.segurado = segurado;
+    }
+
+    public void setCidade(String cidade) {
+        this.cidade = cidade;
+    }
+
+    public void setGrauMonta(GrauMonta grau_monta) {
+        this.grau_monta = grau_monta;
     }
 
     public Sinistro(int id, String segurado, String telefone, String cidade,
@@ -175,7 +202,7 @@ public class Sinistro {
     }
     
     public static Sinistro[] getVisões() {
-        String sql = "SELECT id, segurado FROM sinistros";
+        String sql = "SELECT id, segurado, cidade, grau_monta FROM sinistros";
         ResultSet lista_resultados = null;
         ArrayList<Sinistro> visões = new ArrayList();
 
@@ -186,7 +213,12 @@ public class Sinistro {
             while (lista_resultados.next()) {
                 int id = lista_resultados.getInt("id");
                 String segurado = lista_resultados.getString("segurado");
-                visões.add(new Sinistro(id, segurado));
+                String cidade = lista_resultados.getString("cidade");
+                int índice_grau_monta = lista_resultados.getInt("grau_monta");
+                GrauMonta grau_monta = lista_resultados.wasNull()
+                        ? null : GrauMonta.values()[índice_grau_monta];
+                visões.add(new Sinistro(
+                        id, segurado, cidade, grau_monta));
             }
 
             lista_resultados.close();

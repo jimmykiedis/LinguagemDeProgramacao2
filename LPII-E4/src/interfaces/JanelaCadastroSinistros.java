@@ -372,10 +372,9 @@ public class JanelaCadastroSinistros extends javax.swing.JFrame {
 
             montaComboBox.setSelectedItem(sinistro.getGrauMonta());
             perdaCheckBox.setSelected(sinistro.getPerdaTotal());
+            atualizarListaPeçasSinistro(sinistro.getId());
         } else
             informarErro(mensagem_erro);
-        
-        atualizarListaPeçasSinistro(sinistro.getId());
     }//GEN-LAST:event_consultarSinistro
 
     private void alterarSinistro(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarSinistro
@@ -391,6 +390,8 @@ public class JanelaCadastroSinistros extends javax.swing.JFrame {
             Sinistro visão = getVisãoAlterada(sinistro.getId());
             if (visão != null) {
                 visão.setSegurado(sinistro.getSegurado());
+                visão.setCidade(sinistro.getCidade());
+                visão.setGrauMonta(sinistro.getGrauMonta());
                 sinistros_cadastradasComboBox.updateUI();
                 sinistros_cadastradasComboBox.setSelectedItem(visão);
             }

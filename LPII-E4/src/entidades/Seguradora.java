@@ -84,6 +84,11 @@ public class Seguradora {
                 + " - " + forma_pagamento_preferencial;
         return str;
     }
+
+    public String toString() {
+        return nome + " - " + cidade + " ["
+                + forma_pagamento_preferencial + "]";
+    }
     
     public static Seguradora[] getVisoes() {
         String sql = "SELECT nome, cidade, cobertura_percentual, possui_atendimento_24h, forma_pagamento_preferencial FROM seguradoras";

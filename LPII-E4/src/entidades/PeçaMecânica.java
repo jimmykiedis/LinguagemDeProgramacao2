@@ -55,7 +55,7 @@ public class PeçaMecânica extends Peça {
     
     public String toString() {
         return "[" + getCódigo() + "] Mecânica: "
-                + getNome() + " [" + getMarca() + "]";
+                + getNome() + " (" + getMarca() + ")";
     }
     
     public CategoriaMecânica getCategoriaMecânica() {
