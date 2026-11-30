@@ -54,6 +54,11 @@ public class Seguradora {
     public void setCidade(String cidade) {
         this.cidade = cidade;
     }
+
+    public void setFormaPagamentoPreferencial(
+            FormaPagamentoPreferencial forma_pagamento_preferencial) {
+        this.forma_pagamento_preferencial = forma_pagamento_preferencial;
+    }
     
     public Seguradora(
             String nome,

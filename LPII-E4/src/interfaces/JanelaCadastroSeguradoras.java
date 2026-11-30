@@ -377,7 +377,9 @@ public class JanelaCadastroSeguradoras extends javax.swing.JFrame {
             Seguradora visão = getVisãoAlterada(seguradora.getNome());
             if (visão != null) {
                 visão.setCidade(seguradora.getCidade());
-                seguradoras_cadastradasComboBox.updateUI();
+                visão.setFormaPagamentoPreferencial(
+                        seguradora.getFormaPagamentoPreferencial());
+                seguradoras_cadastradasComboBox.repaint();
                 seguradoras_cadastradasComboBox.setSelectedItem(visão);
             }
         } else informarErro(mensagem_erro);
