@@ -64,6 +64,8 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         filtro_peçasPanel = new javax.swing.JPanel();
         marca_desejadaLabel = new javax.swing.JLabel();
         marca_desejadaComboBox = new javax.swing.JComboBox();
+        para_todosLabel = new javax.swing.JLabel();
+        para_todosCheckBox = new javax.swing.JCheckBox();
         especialização_peças_orçamentoTabbedPane = new javax.swing.JTabbedPane();
         filtros_sinistrosPanel = new javax.swing.JPanel();
         monta_desejadaLabel = new javax.swing.JLabel();
@@ -120,6 +122,8 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         marca_desejadaComboBox.setMaximumRowCount(8);
         marca_desejadaComboBox.setModel(new DefaultComboBoxModel(Peça.Marca.values()));
 
+        para_todosLabel.setText("Para todos");
+
         especialização_peças_orçamentoTabbedPane.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         especialização_peças_orçamentoTabbedPane.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         especialização_peças_orçamentoTabbedPane.setPreferredSize(new java.awt.Dimension(280, 190));
@@ -129,26 +133,32 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         filtro_peçasPanelLayout.setHorizontalGroup(
             filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(filtro_peçasPanelLayout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addComponent(marca_desejadaLabel)
+                .addGap(40, 40, 40)
+                .addGroup(filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(marca_desejadaLabel)
+                    .addComponent(para_todosLabel))
                 .addGap(18, 18, 18)
-                .addComponent(marca_desejadaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(60, 60, 60)
+                .addGroup(filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(marca_desejadaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(para_todosCheckBox))
+                .addGap(46, 46, 46)
                 .addComponent(especialização_peças_orçamentoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, 451, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         filtro_peçasPanelLayout.setVerticalGroup(
             filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(filtro_peçasPanelLayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(filtro_peçasPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(especialização_peças_orçamentoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(filtro_peçasPanelLayout.createSequentialGroup()
-                        .addGap(31, 31, 31)
                         .addGroup(filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(marca_desejadaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(marca_desejadaLabel))))
+                            .addComponent(marca_desejadaLabel))
+                        .addGap(18, 18, 18)
+                        .addGroup(filtro_peçasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(para_todosLabel)
+                            .addComponent(para_todosCheckBox)))
+                    .addComponent(especialização_peças_orçamentoTabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -242,30 +252,26 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(filtros_seguradoraPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(filtro_peçasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 898, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(filtros_sinistrosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(filtros_orçamentosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(6, 6, 6)
+                        .addComponent(filtros_seguradoraPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jScrollPane)))
-                .addContainerGap())
+                        .addComponent(filtro_peçasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 898, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(comandosPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 585, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(156, 156, 156))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(filtros_sinistrosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(filtros_orçamentosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jScrollPane))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -279,7 +285,7 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(filtros_orçamentosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 407, Short.MAX_VALUE)
+                .addComponent(jScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(comandosPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27))
@@ -318,6 +324,7 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         ArrayList<Orçamento> orçamentos = Orçamento.pesquisarOrçamentos(
                 atendimento_24h,
                 marca,
+                para_todosCheckBox.isSelected(),
                 grau_monta,
                 prazo_garantia_mínimo,
                 cor,
@@ -372,6 +379,7 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
         simRadioButton.setSelected(false);
         nãoRadioButton.setSelected(false);
         marca_desejadaComboBox.setSelectedIndex(-1);
+        para_todosCheckBox.setSelected(false);
         monta_desejadaComboBox.setSelectedIndex(-1);
         data_mínimaTextField.setText("");
         filtros_peça_mecânicaPainel.limparFiltros();
@@ -415,6 +423,8 @@ public class JanelaPesquisaOrçamentos extends javax.swing.JFrame {
     private javax.swing.JLabel monta_desejadaLabel;
     private javax.swing.JRadioButton nãoRadioButton;
     private javax.swing.JTextArea orçamentosTextArea;
+    private javax.swing.JCheckBox para_todosCheckBox;
+    private javax.swing.JLabel para_todosLabel;
     private javax.swing.JButton pesquisarOrçamentos;
     private javax.swing.JRadioButton simRadioButton;
     // End of variables declaration//GEN-END:variables

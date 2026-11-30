@@ -287,6 +287,7 @@ public class Orçamento {
     public static ArrayList<Orçamento> pesquisarOrçamentos(
             Boolean atendimento_24h,
             Peça.Marca marca,
+            boolean para_todos,
             Sinistro.GrauMonta grau_monta,
             int prazo_garantia_mínimo,
             String cor,
@@ -332,7 +333,8 @@ public class Orçamento {
                         buscarOrçamento(lista_resultados.getInt("sequencial"));
 
                 if (!peçasSinistroAtendemFiltros(
-                        sinistro_id, marca, prazo_garantia_mínimo, cor)) {
+                        sinistro_id, marca, para_todos,
+                        prazo_garantia_mínimo, cor)) {
                     continue;
                 }
 
@@ -351,6 +353,7 @@ public class Orçamento {
     private static boolean peçasSinistroAtendemFiltros(
             int sinistro_id,
             Peça.Marca marca,
+            boolean para_todos,
             int prazo_garantia_mínimo,
             String cor) {
         Peça[] peças_sinistro =
@@ -360,6 +363,10 @@ public class Orçamento {
         for (Peça visão_peça : peças_sinistro) {
             Peça peça = Peça.buscarPeça(visão_peça.getCódigo());
             boolean atende_filtros = true;
+
+            if (para_todos && marca != null && peça.getMarca() != marca) {
+                return false;
+            }
 
             if (marca != null && peça.getMarca() != marca) {
                 atende_filtros = false;
