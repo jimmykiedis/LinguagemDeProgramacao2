@@ -442,6 +442,18 @@ public class JanelaCadastroOrçamentos extends javax.swing.JFrame {
 
         if (mensagem_erro != null) {
             informarErro(mensagem_erro);
+        } else {
+            for (int índice = 0;
+                    índice < modelo_lista_orçamentos.size(); índice++) {
+                Orçamento visão = (Orçamento)
+                        modelo_lista_orçamentos.getElementAt(índice);
+                if (visão.getSequencial() == orçamento.getSequencial()) {
+                    modelo_lista_orçamentos.setElementAt(
+                            orçamento.getVisão(), índice);
+                    orçamentosList.setSelectedIndex(índice);
+                    break;
+                }
+            }
         }
     }//GEN-LAST:event_alterarOrçamento
 
