@@ -35,6 +35,10 @@ public class JanelaCadastroSinistros extends javax.swing.JFrame {
     }
 
     private Sinistro obterSinistroInformado() {
+        String id_str = idTextField.getText();
+        int id = 0;
+        if (!id_str.isEmpty()) id = Integer.parseInt(id_str);
+
         String segurado = seguradoTextField.getText();
         if (segurado.isEmpty()) return null;
 
@@ -47,7 +51,8 @@ public class JanelaCadastroSinistros extends javax.swing.JFrame {
         GrauMonta grau_monta = (GrauMonta) montaComboBox.getSelectedItem();
         boolean perda_total = perdaCheckBox.isSelected();
 
-        return new Sinistro(segurado, telefone, cidade, grau_monta, perda_total);
+        return new Sinistro(
+                id, segurado, telefone, cidade, grau_monta, perda_total);
     }
     
     private Sinistro getVisãoAlterada(int id) {
