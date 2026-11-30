@@ -56,18 +56,6 @@ public class PainelPeçasAcessórios extends javax.swing.JPanel {
         categoriaAcessórioComboBox.setSelectedIndex(-1);
     }
 
-    public entidades.PeçaAcessório.CategoriaAcessório
-                getSelectedcategoriaAcessório() {
-            Object categoria = categoriaAcessórioComboBox.getSelectedItem();
-            if (categoria == null) return null;
-
-            return (entidades.PeçaAcessório.CategoriaAcessório) categoria;
-        }
-
-        public void setSelectedcategoriaAcessório(
-                entidades.PeçaAcessório.CategoriaAcessório categoria) {
-            categoriaAcessórioComboBox.setSelectedItem(categoria);
-        }
 
     /**
      * This method is called from within the constructor to initialize the form.

@@ -19,8 +19,8 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
     private ControladorCadastroPeças controlador;
     private Peça[] peças_cadastradas;
-    private PainelPeçasMecânicas painelPeçasMecânicas;
-    private PainelPeçasAcessórios painelPeçasAcessórios;
+    private PainelPeçasMecânicas peças_mecânicas_painel;
+    private PainelPeçasAcessórios peças_acessórios_painel;
    
     /**
      * Creates new form JanelaCadastroPeças
@@ -31,13 +31,13 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         peças_cadastradas = Peça.getVisões();
         initComponents();
 
-        painelPeçasMecânicas = new PainelPeçasMecânicas();
-        painelPeçasAcessórios = new PainelPeçasAcessórios();
+        peças_mecânicas_painel = new PainelPeçasMecânicas();
+        peças_acessórios_painel = new PainelPeçasAcessórios();
 
         especialização_peçasTabbedPane.addTab(
-                "Peça Mecânica", painelPeçasMecânicas);
+                "Peça Mecânica", peças_mecânicas_painel);
         especialização_peçasTabbedPane.addTab(
-                "Peça Acessório", painelPeçasAcessórios);
+                "Peça Acessório", peças_acessórios_painel);
 
         limparCampos(null);
     }
@@ -64,23 +64,23 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
             switch (especialização_peçasTabbedPane.getSelectedIndex()) {
                 case 0: {
                     PeçaMecânica.CategoriaMecânica categoria =
-                            painelPeçasMecânicas.getSelectedCategoriaMecânica();
+                            peças_mecânicas_painel.getSelectedCategoriaMecânica();
 
                     if (categoria == null) {
                         return null;
                     }
 
-                    int prazo = painelPeçasMecânicas.getPrazoGarantia();
+                    int prazo = peças_mecânicas_painel.getPrazoGarantia();
 
                     return new PeçaMecânica(
                             código, nome, marca, preço, sob_encomenda,
                             categoria, prazo,
-                            painelPeçasMecânicas.isMecânicoPróprio());
+                            peças_mecânicas_painel.isMecânicoPróprio());
                 }
 
                 case 1: {
                     PeçaAcessório.CategoriaAcessório categoria =
-                            painelPeçasAcessórios.getSelectedCategoriaAcessório();
+                            peças_acessórios_painel.getSelectedCategoriaAcessório();
 
                     if (categoria == null) {
                         return null;
@@ -89,8 +89,8 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
                     return new PeçaAcessório(
                             código, nome, marca, preço, sob_encomenda,
                             categoria,
-                            painelPeçasAcessórios.getCor(),
-                            painelPeçasAcessórios.isFunileiroPróprio());
+                            peças_acessórios_painel.getCor(),
+                            peças_acessórios_painel.isFunileiroPróprio());
                 }
 
                 default:
@@ -366,23 +366,23 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
                 PeçaMecânica mecânica = (PeçaMecânica) peça;
 
                 especialização_peçasTabbedPane.setSelectedIndex(0);
-                painelPeçasAcessórios.limparCampos();
-                painelPeçasMecânicas.setSelectedCategoriaMecânica(
+                peças_acessórios_painel.limparCampos();
+                peças_mecânicas_painel.setSelectedCategoriaMecânica(
                         mecânica.getCategoriaMecânica());
-                painelPeçasMecânicas.setPrazoGarantia(
+                peças_mecânicas_painel.setPrazoGarantia(
                         mecânica.getPrazoGarantia());
-                painelPeçasMecânicas.setMecânicoPróprio(
+                peças_mecânicas_painel.setMecânicoPróprio(
                         mecânica.isMecânicoPróprio());
 
             } else if (peça instanceof PeçaAcessório) {
                 PeçaAcessório acessório = (PeçaAcessório) peça;
 
                 especialização_peçasTabbedPane.setSelectedIndex(1);
-                painelPeçasMecânicas.limparCampos();
-                painelPeçasAcessórios.setSelectedCategoriaAcessório(
+                peças_mecânicas_painel.limparCampos();
+                peças_acessórios_painel.setSelectedCategoriaAcessório(
                         acessório.getCategoriaAcessório());
-                painelPeçasAcessórios.setCor(acessório.getCor());
-                painelPeçasAcessórios.setFunileiroPróprio(
+                peças_acessórios_painel.setCor(acessório.getCor());
+                peças_acessórios_painel.setFunileiroPróprio(
                         acessório.isFunileiroPróprio());
 
             } else {
@@ -420,8 +420,8 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         preçoTextField.setText("");
         encomendaCheckBox.setSelected(false);
 
-        painelPeçasMecânicas.limparCampos();
-        painelPeçasAcessórios.limparCampos();
+        peças_mecânicas_painel.limparCampos();
+        peças_acessórios_painel.limparCampos();
     }//GEN-LAST:event_limparCampos
 
     private void alterarPeça(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarPeça
