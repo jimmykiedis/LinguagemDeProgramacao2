@@ -11,12 +11,12 @@ import javax.swing.DefaultComboBoxModel;
  *
  * @author jimmy
  */
-public class PainelPeçasMecânicas extends javax.swing.JPanel {
+public class PainelPeçaMecânica extends javax.swing.JPanel {
     
     /**
-     * Creates new form PainelPeçasMecânicas
+     * Creates new form PainelPeçaMecânica
      */
-    public PainelPeçasMecânicas() {
+    public PainelPeçaMecânica() {
         initComponents();
         categoriaMecânicaComboBox.setSelectedIndex(-1);
     }

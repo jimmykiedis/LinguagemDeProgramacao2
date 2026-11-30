@@ -11,10 +11,10 @@ import javax.swing.DefaultComboBoxModel;
  *
  * @author jimmy
  */
-public class PainelPeçasAcessórios extends javax.swing.JPanel {
+public class PainelPeçaAcessório extends javax.swing.JPanel {
 
     /**
-     * Creates new form PainelPeçasAcessórios
+     * Creates new form PainelPeçaAcessório
      */
     public entidades.PeçaAcessório.CategoriaAcessório
             getSelectedCategoriaAcessório() {
@@ -51,7 +51,7 @@ public class PainelPeçasAcessórios extends javax.swing.JPanel {
         funileiro_próprioCheckBox.setSelected(false);
     }
 
-    public PainelPeçasAcessórios() {
+    public PainelPeçaAcessório() {
         initComponents();
         categoriaAcessórioComboBox.setSelectedIndex(-1);
     }

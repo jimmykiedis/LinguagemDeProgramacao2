@@ -19,8 +19,8 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
 
     private ControladorCadastroPeças controlador;
     private Peça[] peças_cadastradas;
-    private PainelPeçasMecânicas peças_mecânicas_painel;
-    private PainelPeçasAcessórios peças_acessórios_painel;
+    private PainelPeçaMecânica peças_mecânicas_painel;
+    private PainelPeçaAcessório peças_acessórios_painel;
    
     /**
      * Creates new form JanelaCadastroPeças
@@ -31,8 +31,8 @@ public class JanelaCadastroPeças extends javax.swing.JFrame {
         peças_cadastradas = Peça.getVisões();
         initComponents();
 
-        peças_mecânicas_painel = new PainelPeçasMecânicas();
-        peças_acessórios_painel = new PainelPeçasAcessórios();
+        peças_mecânicas_painel = new PainelPeçaMecânica();
+        peças_acessórios_painel = new PainelPeçaAcessório();
 
         especialização_peçasTabbedPane.addTab(
                 "Peça Mecânica", peças_mecânicas_painel);
