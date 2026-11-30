@@ -364,10 +364,6 @@ public class Orçamento {
             Peça peça = Peça.buscarPeça(visão_peça.getCódigo());
             boolean atende_filtros = true;
 
-            if (para_todos && marca != null && peça.getMarca() != marca) {
-                return false;
-            }
-
             if (marca != null && peça.getMarca() != marca) {
                 atende_filtros = false;
             }
@@ -386,6 +382,9 @@ public class Orçamento {
             }
 
             if (!atende_filtros) {
+                if (para_todos) {
+                    return false;
+                }
                 total_peças_não_atendem_filtros++;
             }
         }
